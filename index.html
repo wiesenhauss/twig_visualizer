@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twig YAML Visualizer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8f4;
+      --surface: #ffffff;
+      --surface-alt: #f2f5ef;
+      --text: #1f2523;
+      --muted: #68726d;
+      --line: #d8ded7;
+      --line-strong: #b9c5bd;
+      --accent: #267a58;
+      --accent-soft: #dceee6;
+      --branch: #9a5b12;
+      --branch-soft: #f4e7d6;
+      --var: #1b66a2;
+      --var-soft: #e0edf8;
+      --warn: #b34322;
+      --warn-soft: #fae4dd;
+      --shadow: 0 12px 28px rgba(31, 37, 35, 0.08);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+    }
+
+    button,
+    textarea {
+      font: inherit;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+      letter-spacing: 0;
+      font-weight: 700;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stat-pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 9px;
+      background: var(--surface-alt);
+      white-space: nowrap;
+    }
+
+    .input-panel {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-alt);
+    }
+
+    .input-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      min-height: 34px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn.primary:hover {
+      background: #1f684b;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 230px;
+      max-height: 42vh;
+      resize: vertical;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.5;
+      outline: none;
+      box-shadow: inset 0 1px 2px rgba(31, 37, 35, 0.04);
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(320px, 38%) minmax(420px, 1fr);
+      gap: 14px;
+      padding: 14px 18px 18px;
+      min-height: 0;
+    }
+
+    .pane {
+      min-width: 0;
+      min-height: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-alt);
+    }
+
+    .pane-meta {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .tree,
+    .source-view {
+      overflow: auto;
+      min-height: 340px;
+      max-height: calc(100vh - 390px);
+    }
+
+    .tree {
+      padding: 8px;
+    }
+
+    .empty {
+      padding: 22px 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    details {
+      margin: 3px 0;
+      border-left: 2px solid transparent;
+    }
+
+    details[open] {
+      border-left-color: var(--line);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .children {
+      margin-left: 16px;
+      padding-left: 8px;
+      border-left: 1px solid var(--line);
+    }
+
+    .node-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 7px;
+      border: 0;
+      border-radius: 6px;
+      padding: 5px 7px;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      min-height: 30px;
+    }
+
+    .node-row:hover,
+    .node-row.active {
+      background: var(--surface-alt);
+    }
+
+    .node-row.active {
+      outline: 2px solid var(--accent-soft);
+    }
+
+    .node-title {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .node-lines {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .kind {
+      min-width: 48px;
+      border-radius: 999px;
+      padding: 3px 7px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1;
+      text-align: center;
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .kind-if,
+    .kind-for,
+    .kind-with,
+    .kind-block,
+    .kind-macro,
+    .kind-filter,
+    .kind-apply,
+    .kind-embed,
+    .kind-autoescape {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #b9dbc9;
+    }
+
+    .kind-branch {
+      background: var(--branch-soft);
+      color: var(--branch);
+      border-color: #e0c49d;
+    }
+
+    .kind-set,
+    .kind-tag {
+      background: var(--var-soft);
+      color: var(--var);
+      border-color: #bfd6ea;
+    }
+
+    .kind-warning {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: #efc0b2;
+    }
+
+    .source-view {
+      background: #fcfdfb;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .source-line {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      min-height: 22px;
+      border-bottom: 1px solid rgba(216, 222, 215, 0.45);
+    }
+
+    .source-line:hover {
+      background: #f4f7f1;
+    }
+
+    .source-line.active {
+      background: #eaf4ee;
+      outline: 1px solid #a9d0ba;
+      outline-offset: -1px;
+    }
+
+    .source-line.warning-line {
+      background: #fff5f1;
+    }
+
+    .line-no {
+      user-select: none;
+      padding: 1px 10px 1px 8px;
+      color: var(--muted);
+      text-align: right;
+      border-right: 1px solid var(--line);
+      background: rgba(242, 245, 239, 0.72);
+      position: sticky;
+      left: 0;
+      z-index: 1;
+    }
+
+    .code {
+      min-width: max-content;
+      padding: 1px 12px;
+      white-space: pre;
+    }
+
+    .yaml-key {
+      color: #6d4c12;
+      font-weight: 700;
+    }
+
+    .twig-tag {
+      color: #0f6d4f;
+      background: #e6f3ec;
+      border-radius: 4px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+
+    .twig-branch {
+      color: #8a4b00;
+      background: #f6ead8;
+    }
+
+    .twig-variable {
+      color: #145d99;
+      background: #e2eef8;
+      border-radius: 4px;
+      padding: 0 2px;
+    }
+
+    .twig-comment {
+      color: #69736e;
+      background: #edf0ea;
+      border-radius: 4px;
+      padding: 0 2px;
+      font-style: italic;
+    }
+
+    .warnings {
+      display: none;
+      padding: 8px 12px;
+      border-top: 1px solid var(--line);
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 13px;
+    }
+
+    .warnings.visible {
+      display: block;
+    }
+
+    .warning-item {
+      margin: 4px 0;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .topbar,
+      .input-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .stats {
+        justify-content: flex-start;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .tree,
+      .source-view {
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Twig YAML Visualizer</h1>
+      <div id="stats" class="stats" aria-live="polite"></div>
+    </header>
+
+    <section class="input-panel" aria-label="YAML input">
+      <div class="input-toolbar">
+        <h2 class="panel-title">YAML Input</h2>
+        <div class="actions">
+          <button id="visualizeBtn" class="btn primary" type="button">Visualize</button>
+          <button id="clearBtn" class="btn" type="button">Clear</button>
+        </div>
+      </div>
+      <textarea id="sourceInput" spellcheck="false" placeholder="Paste YAML content"></textarea>
+    </section>
+
+    <main class="workspace">
+      <section class="pane" aria-label="Twig hierarchy">
+        <div class="pane-header">
+          <h2 class="panel-title">Hierarchy</h2>
+          <span id="treeMeta" class="pane-meta">0 nodes</span>
+        </div>
+        <div id="tree" class="tree"></div>
+      </section>
+
+      <section class="pane" aria-label="Highlighted source">
+        <div class="pane-header">
+          <h2 class="panel-title">Source</h2>
+          <span id="sourceMeta" class="pane-meta">0 lines</span>
+        </div>
+        <div id="sourceView" class="source-view"></div>
+        <div id="warnings" class="warnings"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var input = document.getElementById("sourceInput");
+      var visualizeBtn = document.getElementById("visualizeBtn");
+      var clearBtn = document.getElementById("clearBtn");
+      var treeEl = document.getElementById("tree");
+      var sourceEl = document.getElementById("sourceView");
+      var statsEl = document.getElementById("stats");
+      var treeMetaEl = document.getElementById("treeMeta");
+      var sourceMetaEl = document.getElementById("sourceMeta");
+      var warningsEl = document.getElementById("warnings");
+
+      var selectedLine = null;
+      var selectedNodeId = null;
+      var nodeIdCounter = 0;
+
+      var ifBranchTags = {
+        "elseif": true,
+        "elsif": true,
+        "else": true
+      };
+
+      var blockOpeners = {
+        "for": "endfor",
+        "with": "endwith",
+        "block": "endblock",
+        "macro": "endmacro",
+        "filter": "endfilter",
+        "apply": "endapply",
+        "embed": "endembed",
+        "autoescape": "endautoescape",
+        "sandbox": "endsandbox",
+        "verbatim": "endverbatim",
+        "raw": "endraw"
+      };
+
+      var blockClosers = Object.keys(blockOpeners).reduce(function (acc, opener) {
+        acc[blockOpeners[opener]] = opener;
+        return acc;
+      }, {});
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function normalizeInput(value) {
+        return value.replace(/\r\n?/g, "\n");
+      }
+
+      function createNode(kind, label, startLine, meta) {
+        nodeIdCounter += 1;
+        return {
+          id: "node-" + nodeIdCounter,
+          kind: kind,
+          label: label,
+          startLine: startLine,
+          endLine: startLine,
+          children: [],
+          warning: null,
+          meta: meta || {}
+        };
+      }
+
+      function addChild(parent, node) {
+        node.parent = parent;
+        parent.children.push(node);
+        return node;
+      }
+
+      function parseTwigTokens(line, lineNumber) {
+        var tokens = [];
+        var tokenPattern = /(\{#-?[\s\S]*?-?#\}|\{\{-?[\s\S]*?-?\}\}|\{%-?[\s\S]*?-?%\})/g;
+        var match;
+
+        while ((match = tokenPattern.exec(line)) !== null) {
+          var raw = match[0];
+          var type = "tag";
+          var content = "";
+          var tagName = "";
+          var expression = "";
+
+          if (raw.indexOf("{#") === 0) {
+            type = "comment";
+            content = raw.replace(/^\{#-?/, "").replace(/-?#\}$/, "").trim();
+          } else if (raw.indexOf("{{") === 0) {
+            type = "variable";
+            content = raw.replace(/^\{\{-?/, "").replace(/-?\}\}$/, "").trim();
+          } else {
+            content = raw.replace(/^\{%-?/, "").replace(/-?%\}$/, "").trim();
+            var nameMatch = content.match(/^([A-Za-z_][A-Za-z0-9_]*)/);
+            tagName = nameMatch ? nameMatch[1] : "";
+            expression = tagName ? content.slice(tagName.length).trim() : content;
+          }
+
+          tokens.push({
+            type: type,
+            raw: raw,
+            content: content,
+            tagName: tagName,
+            expression: expression,
+            line: lineNumber,
+            start: match.index,
+            end: match.index + raw.length
+          });
+        }
+
+        return tokens;
+      }
+
+      function parseTwigYaml(value) {
+        nodeIdCounter = 0;
+        var normalized = normalizeInput(value);
+        var lines = normalized.length ? normalized.split("\n") : [];
+        if (lines.length && lines[lines.length - 1] === "") {
+          lines.pop();
+        }
+        var root = createNode("root", "Document", 1, {});
+        root.endLine = lines.length || 1;
+
+        var stack = [root];
+        var warnings = [];
+        var tokens = [];
+        var pendingText = null;
+
+        function current() {
+          return stack[stack.length - 1];
+        }
+
+        function addWarning(line, message) {
+          warnings.push({ line: line, message: message });
+          var warningNode = createNode("warning", message, line, {});
+          warningNode.warning = message;
+          addChild(current(), warningNode);
+        }
+
+        function summarizeText(textLines) {
+          var first = "";
+          var nonEmptyCount = 0;
+
+          textLines.forEach(function (entry) {
+            if (entry.text.trim()) {
+              nonEmptyCount += 1;
+              if (!first) {
+                first = entry.text.trim().replace(/\s+/g, " ");
+              }
+            }
+          });
+
+          if (!first) {
+            first = "blank text";
+          }
+
+          first = first.replace(/\{#[\s\S]*?#\}|\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}/g, "").trim() || first;
+
+          if (first.length > 86) {
+            first = first.slice(0, 83) + "...";
+          }
+
+          return (nonEmptyCount || textLines.length) + " text " + ((nonEmptyCount || textLines.length) === 1 ? "line" : "lines") + ": " + first;
+        }
+
+        function addTextLine(lineNumber, text) {
+          if (!text.trim() && !pendingText) {
+            return;
+          }
+
+          if (!pendingText) {
+            pendingText = {
+              startLine: lineNumber,
+              endLine: lineNumber,
+              lines: []
+            };
+          }
+
+          pendingText.endLine = lineNumber;
+          pendingText.lines.push({ line: lineNumber, text: text });
+        }
+
+        function flushText() {
+          if (!pendingText) {
+            return;
+          }
+
+          var node = createNode("text", summarizeText(pendingText.lines), pendingText.startLine, {
+            lineCount: pendingText.lines.length
+          });
+          node.endLine = pendingText.endLine;
+          addChild(current(), node);
+          pendingText = null;
+        }
+
+        function labelForTag(token) {
+          return (token.tagName + (token.expression ? " " + token.expression : "")).trim();
+        }
+
+        function openIf(token) {
+          flushText();
+
+          var ifNode = createNode("if", "if " + (token.expression || "(empty condition)"), token.line, {
+            tagName: "if",
+            expression: token.expression
+          });
+          addChild(current(), ifNode);
+          stack.push(ifNode);
+
+          var branch = createNode("branch", "then", token.line, {
+            tagName: "if",
+            expression: token.expression
+          });
+          addChild(ifNode, branch);
+          stack.push(branch);
+        }
+
+        function switchIfBranch(token) {
+          flushText();
+
+          var top = current();
+          var ifNode = null;
+
+          if (top.kind === "branch" && stack[stack.length - 2] && stack[stack.length - 2].kind === "if") {
+            top.endLine = Math.max(top.startLine, token.line - 1);
+            stack.pop();
+            ifNode = current();
+          } else if (top.kind === "if") {
+            ifNode = top;
+          }
+
+          if (!ifNode || ifNode.kind !== "if") {
+            addWarning(token.line, "Unexpected " + token.tagName + " without an open if");
+            return;
+          }
+
+          var label = token.tagName === "else" ? "else" : "else if " + (token.expression || "(empty condition)");
+          var branch = createNode("branch", label, token.line, {
+            tagName: token.tagName,
+            expression: token.expression
+          });
+          addChild(ifNode, branch);
+          stack.push(branch);
+        }
+
+        function closeIf(token) {
+          flushText();
+
+          var top = current();
+          var ifNode = null;
+
+          if (top.kind === "branch" && stack[stack.length - 2] && stack[stack.length - 2].kind === "if") {
+            top.endLine = Math.max(top.startLine, token.line - 1);
+            stack.pop();
+            ifNode = current();
+          } else if (top.kind === "if") {
+            ifNode = top;
+          }
+
+          if (!ifNode || ifNode.kind !== "if") {
+            addWarning(token.line, "Unexpected endif without an open if");
+            return;
+          }
+
+          ifNode.endLine = token.line;
+          stack.pop();
+        }
+
+        function openBlock(token) {
+          flushText();
+
+          var node = createNode(token.tagName, labelForTag(token), token.line, {
+            tagName: token.tagName,
+            expression: token.expression,
+            expectedCloser: blockOpeners[token.tagName]
+          });
+          addChild(current(), node);
+          stack.push(node);
+        }
+
+        function closeBlock(token) {
+          flushText();
+
+          var expectedOpener = blockClosers[token.tagName];
+          var top = current();
+
+          if (top.kind !== expectedOpener) {
+            addWarning(token.line, "Unexpected " + token.tagName + " without an open " + expectedOpener);
+            return;
+          }
+
+          top.endLine = token.line;
+          stack.pop();
+        }
+
+        function addLeaf(kind, token, label) {
+          flushText();
+
+          var node = createNode(kind, label, token.line, {
+            tagName: token.tagName,
+            expression: token.expression || token.content
+          });
+          addChild(current(), node);
+        }
+
+        function processToken(token) {
+          if (token.type === "comment") {
+            addLeaf("comment", token, token.content ? "comment " + token.content : "comment");
+            return;
+          }
+
+          if (token.type !== "tag") {
+            return;
+          }
+
+          if (token.tagName === "if") {
+            openIf(token);
+          } else if (ifBranchTags[token.tagName]) {
+            switchIfBranch(token);
+          } else if (token.tagName === "endif") {
+            closeIf(token);
+          } else if (blockOpeners[token.tagName]) {
+            openBlock(token);
+          } else if (blockClosers[token.tagName]) {
+            closeBlock(token);
+          } else if (token.tagName === "set") {
+            addLeaf("set", token, labelForTag(token));
+          } else if (token.tagName) {
+            addLeaf("tag", token, labelForTag(token));
+          }
+        }
+
+        lines.forEach(function (line, index) {
+          var lineNumber = index + 1;
+          var lineTokens = parseTwigTokens(line, lineNumber);
+          tokens = tokens.concat(lineTokens);
+
+          var hasStructuralOrLeaf = lineTokens.some(function (token) {
+            return token.type === "comment" ||
+              (token.type === "tag" && (
+                token.tagName === "if" ||
+                token.tagName === "endif" ||
+                ifBranchTags[token.tagName] ||
+                blockOpeners[token.tagName] ||
+                blockClosers[token.tagName] ||
+                token.tagName === "set"
+              ));
+          });
+
+          if (!hasStructuralOrLeaf) {
+            addTextLine(lineNumber, line);
+            return;
+          }
+
+          lineTokens.forEach(processToken);
+        });
+
+        flushText();
+
+        for (var i = stack.length - 1; i > 0; i -= 1) {
+          var node = stack[i];
+
+          if (node.kind === "branch") {
+            node.endLine = lines.length || node.startLine;
+            continue;
+          }
+
+          node.endLine = lines.length || node.startLine;
+          node.warning = "Unclosed " + node.kind + " opened at line " + node.startLine;
+          warnings.push({ line: node.startLine, message: node.warning });
+        }
+
+        return {
+          lines: lines,
+          tokens: tokens,
+          tree: root,
+          warnings: warnings
+        };
+      }
+
+      function countNodes(node) {
+        return 1 + node.children.reduce(function (total, child) {
+          return total + countNodes(child);
+        }, 0);
+      }
+
+      function formatLineRange(node) {
+        if (!node.startLine) {
+          return "";
+        }
+
+        if (node.endLine && node.endLine !== node.startLine) {
+          return node.startLine + "-" + node.endLine;
+        }
+
+        return String(node.startLine);
+      }
+
+      function kindLabel(kind) {
+        if (kind === "comment") {
+          return "note";
+        }
+
+        return kind;
+      }
+
+      function renderStats(result) {
+        var nodes = Math.max(0, countNodes(result.tree) - 1);
+        var lineCount = result.lines.length;
+        var tokenCount = result.tokens.length;
+        var warningCount = result.warnings.length;
+
+        statsEl.innerHTML = [
+          "<span class=\"stat-pill\">" + lineCount + " lines</span>",
+          "<span class=\"stat-pill\">" + tokenCount + " Twig tokens</span>",
+          "<span class=\"stat-pill\">" + nodes + " nodes</span>",
+          "<span class=\"stat-pill\">" + warningCount + " warnings</span>"
+        ].join("");
+
+        treeMetaEl.textContent = nodes + " " + (nodes === 1 ? "node" : "nodes");
+        sourceMetaEl.textContent = lineCount + " " + (lineCount === 1 ? "line" : "lines");
+      }
+
+      function renderWarnings(warnings) {
+        if (!warnings.length) {
+          warningsEl.classList.remove("visible");
+          warningsEl.innerHTML = "";
+          return;
+        }
+
+        warningsEl.classList.add("visible");
+        warningsEl.innerHTML = warnings.map(function (warning) {
+          return "<div class=\"warning-item\">line " + warning.line + ": " + escapeHtml(warning.message) + "</div>";
+        }).join("");
+      }
+
+      function highlightPlainText(text) {
+        var escaped = escapeHtml(text);
+        return escaped.replace(/^(\s*)([A-Za-z0-9_."'-]+)(\s*:)/, function (_, indent, key, colon) {
+          return indent + "<span class=\"yaml-key\">" + key + "</span>" + colon;
+        });
+      }
+
+      function highlightLine(line) {
+        var tokenPattern = /(\{#-?[\s\S]*?-?#\}|\{\{-?[\s\S]*?-?\}\}|\{%-?[\s\S]*?-?%\})/g;
+        var cursor = 0;
+        var output = "";
+        var match;
+
+        while ((match = tokenPattern.exec(line)) !== null) {
+          output += highlightPlainText(line.slice(cursor, match.index));
+
+          var raw = match[0];
+          if (raw.indexOf("{#") === 0) {
+            output += "<span class=\"twig-comment\">" + escapeHtml(raw) + "</span>";
+          } else if (raw.indexOf("{{") === 0) {
+            output += "<span class=\"twig-variable\">" + escapeHtml(raw) + "</span>";
+          } else {
+            var content = raw.replace(/^\{%-?/, "").replace(/-?%\}$/, "").trim();
+            var tagName = (content.match(/^([A-Za-z_][A-Za-z0-9_]*)/) || ["", ""])[1];
+            var branchClass = tagName === "if" || tagName === "elseif" || tagName === "elsif" || tagName === "else" || tagName === "endif" ? " twig-branch" : "";
+            output += "<span class=\"twig-tag" + branchClass + "\">" + escapeHtml(raw) + "</span>";
+          }
+
+          cursor = match.index + raw.length;
+        }
+
+        output += highlightPlainText(line.slice(cursor));
+        return output || "&nbsp;";
+      }
+
+      function renderSource(result) {
+        var warningLines = result.warnings.reduce(function (acc, warning) {
+          acc[warning.line] = true;
+          return acc;
+        }, {});
+
+        if (!result.lines.length) {
+          sourceEl.innerHTML = "<div class=\"empty\">No content</div>";
+          return;
+        }
+
+        sourceEl.innerHTML = result.lines.map(function (line, index) {
+          var lineNumber = index + 1;
+          var warningClass = warningLines[lineNumber] ? " warning-line" : "";
+          return [
+            "<div id=\"line-" + lineNumber + "\" class=\"source-line" + warningClass + "\" data-line=\"" + lineNumber + "\">",
+            "<span class=\"line-no\">" + lineNumber + "</span>",
+            "<span class=\"code\">" + highlightLine(line) + "</span>",
+            "</div>"
+          ].join("");
+        }).join("");
+      }
+
+      function nodeButtonHtml(node) {
+        var active = selectedNodeId === node.id ? " active" : "";
+        var warning = node.warning ? " kind-warning" : "";
+        return [
+          "<button class=\"node-row" + active + "\" type=\"button\" data-line=\"" + node.startLine + "\" data-node-id=\"" + node.id + "\">",
+          "<span class=\"kind kind-" + escapeHtml(node.kind) + warning + "\">" + escapeHtml(kindLabel(node.kind)) + "</span>",
+          "<span class=\"node-title\" title=\"" + escapeHtml(node.label) + "\">" + escapeHtml(node.label) + "</span>",
+          "<span class=\"node-lines\">" + escapeHtml(formatLineRange(node)) + "</span>",
+          "</button>"
+        ].join("");
+      }
+
+      function renderNode(node) {
+        if (node.children.length) {
+          return [
+            "<details open>",
+            "<summary>",
+            nodeButtonHtml(node),
+            "</summary>",
+            "<div class=\"children\">",
+            node.children.map(renderNode).join(""),
+            "</div>",
+            "</details>"
+          ].join("");
+        }
+
+        return nodeButtonHtml(node);
+      }
+
+      function renderTree(result) {
+        if (!result.tree.children.length) {
+          treeEl.innerHTML = "<div class=\"empty\">No Twig hierarchy</div>";
+          return;
+        }
+
+        treeEl.innerHTML = result.tree.children.map(renderNode).join("");
+      }
+
+      function selectLine(lineNumber, nodeId) {
+        if (selectedLine) {
+          var previousLine = document.getElementById("line-" + selectedLine);
+          if (previousLine) {
+            previousLine.classList.remove("active");
+          }
+        }
+
+        if (selectedNodeId) {
+          var previousNode = treeEl.querySelector("[data-node-id=\"" + selectedNodeId + "\"]");
+          if (previousNode) {
+            previousNode.classList.remove("active");
+          }
+        }
+
+        selectedLine = lineNumber;
+        selectedNodeId = nodeId || null;
+
+        var sourceLine = document.getElementById("line-" + lineNumber);
+        if (sourceLine) {
+          sourceLine.classList.add("active");
+          sourceLine.scrollIntoView({ block: "center", inline: "nearest" });
+        }
+
+        if (selectedNodeId) {
+          var nodeButton = treeEl.querySelector("[data-node-id=\"" + selectedNodeId + "\"]");
+          if (nodeButton) {
+            nodeButton.classList.add("active");
+          }
+        }
+      }
+
+      function visualize() {
+        selectedLine = null;
+        selectedNodeId = null;
+
+        var result = parseTwigYaml(input.value);
+        renderStats(result);
+        renderTree(result);
+        renderSource(result);
+        renderWarnings(result.warnings);
+      }
+
+      visualizeBtn.addEventListener("click", visualize);
+
+      clearBtn.addEventListener("click", function () {
+        input.value = "";
+        visualize();
+        input.focus();
+      });
+
+      treeEl.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-line]");
+        if (!button) {
+          return;
+        }
+
+        selectLine(Number(button.getAttribute("data-line")), button.getAttribute("data-node-id"));
+      });
+
+      sourceEl.addEventListener("click", function (event) {
+        var line = event.target.closest("[data-line]");
+        if (!line) {
+          return;
+        }
+
+        selectLine(Number(line.getAttribute("data-line")), null);
+      });
+
+      input.addEventListener("keydown", function (event) {
+        if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+          event.preventDefault();
+          visualize();
+        }
+      });
+
+      visualize();
+    }());
+  </script>
+</body>
+</html>
