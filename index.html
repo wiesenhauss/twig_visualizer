@@ -428,6 +428,362 @@
       font-size: 12px;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 2px;
+      margin-right: auto;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-alt);
+    }
+
+    .tab {
+      border: 0;
+      border-radius: 6px;
+      padding: 5px 14px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .tab[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(31, 37, 35, 0.14);
+    }
+
+    :is(button, select, input, summary, .output):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .btn.small {
+      min-height: 28px;
+      padding: 3px 10px;
+      font-size: 13px;
+    }
+
+    #resolveView .pane {
+      grid-template-rows: auto 1fr auto;
+    }
+
+    #resolveView .pane-header {
+      flex-wrap: wrap;
+    }
+
+    .controls,
+    .output {
+      overflow: auto;
+      min-height: 340px;
+      max-height: calc(100vh - 390px);
+    }
+
+    .controls {
+      padding: 4px 12px 12px;
+    }
+
+    .controls select,
+    .controls input:not([type="checkbox"]),
+    .controls textarea,
+    .scope-select {
+      width: 100%;
+      min-height: 30px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 4px 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .controls textarea {
+      max-height: 260px;
+      line-height: 1.45;
+      field-sizing: content;
+    }
+
+    .controls textarea.mono {
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .controls .invalid {
+      border-color: var(--warn);
+    }
+
+    .scope-select {
+      width: auto;
+      max-width: 260px;
+    }
+
+    .control-group,
+    .control-group[open] {
+      margin: 10px 0 0;
+      border-left: 0;
+    }
+
+    .control-group > h3,
+    .control-group > summary {
+      margin: 0 0 4px;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .control-group > summary::before {
+      content: "▸ ";
+      color: var(--muted);
+    }
+
+    .control-group[open] > summary::before {
+      content: "▾ ";
+    }
+
+    .group-note {
+      margin: 4px 0 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .value-row {
+      padding: 7px 0 7px 9px;
+      border-left: 2px solid var(--line);
+      margin: 6px 0;
+    }
+
+    .value-row.is-set {
+      border-left-color: var(--accent);
+    }
+
+    .value-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .value-name {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 650;
+    }
+
+    .line-link {
+      flex: none;
+      border: 0;
+      padding: 0;
+      background: none;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      text-decoration: underline dotted;
+      cursor: pointer;
+    }
+
+    .line-link:hover {
+      color: var(--accent);
+    }
+
+    .controls .type-select {
+      flex: none;
+      width: auto;
+      min-height: 22px;
+      margin-left: auto;
+      border-color: transparent;
+      padding: 1px 2px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .controls .type-select:hover {
+      border-color: var(--line-strong);
+    }
+
+    .unset-btn {
+      visibility: hidden;
+      border: 0;
+      padding: 0;
+      background: none;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .is-set > .value-head .unset-btn {
+      visibility: visible;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .segmented button {
+      border: 0;
+      border-right: 1px solid var(--line);
+      padding: 4px 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .segmented button:last-child {
+      border-right: 0;
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 650;
+    }
+
+    .segmented button:focus-visible {
+      outline-offset: -2px;
+    }
+
+    .check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-right: 12px;
+      font-size: 13px;
+    }
+
+    .list-options {
+      margin-bottom: 5px;
+    }
+
+    .field-error {
+      margin-top: 4px;
+      color: var(--warn);
+      font-size: 12px;
+    }
+
+    .condition-row {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .condition-text {
+      display: block;
+      margin-bottom: 4px;
+      overflow-wrap: anywhere;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .condition-choice {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+    }
+
+    .condition-result {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .condition-result.idle {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .condition-row.forced .condition-result {
+      color: var(--branch);
+    }
+
+    .setting {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      margin: 7px 0;
+      font-size: 13px;
+    }
+
+    .output {
+      margin: 0;
+      padding: 12px 14px;
+      background: #fcfdfb;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .output mark {
+      border-radius: 3px;
+      background: var(--var-soft);
+      color: #145d99;
+    }
+
+    /* Generated content, so selecting and copying the text leaves it out. */
+    .output .unset::before {
+      content: attr(data-label);
+      border: 1px dashed #efc0b2;
+      border-radius: 4px;
+      padding: 0 4px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 11px;
+    }
+
+    .output .failure {
+      color: var(--warn);
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+
+    .notices {
+      max-height: 170px;
+      overflow: auto;
+      padding: 6px 12px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .notices:empty {
+      display: none;
+    }
+
+    .notices div {
+      margin: 3px 0;
+    }
+
+    .notices .important {
+      color: var(--warn);
+    }
+
+    .notices code {
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
     @media (max-width: 900px) {
       .topbar,
       .input-toolbar {
@@ -444,8 +800,14 @@
       }
 
       .tree,
-      .source-view {
+      .source-view,
+      .controls,
+      .output {
         max-height: none;
+      }
+
+      .actions {
+        flex-wrap: wrap;
       }
     }
   </style>
@@ -454,6 +816,10 @@
   <div class="app">
     <header class="topbar">
       <h1>Twig YAML Visualizer</h1>
+      <div class="tabs" role="group" aria-label="View">
+        <button id="structureTab" class="tab" type="button" aria-pressed="true">Structure</button>
+        <button id="resolveTab" class="tab" type="button" aria-pressed="false">Resolve</button>
+      </div>
       <div id="stats" class="stats" aria-live="polite"></div>
     </header>
 
@@ -468,7 +834,7 @@
       <textarea id="sourceInput" spellcheck="false" placeholder="Paste YAML content"></textarea>
     </section>
 
-    <main class="workspace">
+    <main id="structureView" class="workspace">
       <section class="pane" aria-label="Twig hierarchy">
         <div class="pane-header">
           <h2 class="panel-title">Hierarchy</h2>
@@ -486,7 +852,3334 @@
         <div id="warnings" class="warnings"></div>
       </section>
     </main>
+
+    <main id="resolveView" class="workspace" hidden>
+      <section class="pane" aria-label="Values">
+        <div class="pane-header">
+          <h2 class="panel-title">Values</h2>
+          <div class="actions">
+            <span id="valuesMeta" class="pane-meta"></span>
+            <button id="fillBtn" class="btn small" type="button" title="Give every value that isn't set a sample">Fill samples</button>
+            <button id="clearValuesBtn" class="btn small" type="button">Clear values</button>
+          </div>
+        </div>
+        <div id="controls" class="controls"></div>
+      </section>
+
+      <section class="pane" aria-label="Resolved text">
+        <div class="pane-header">
+          <h2 class="panel-title">Resolved text</h2>
+          <div class="actions">
+            <span id="outputMeta" class="pane-meta"></span>
+            <select id="scopeSelect" class="scope-select" aria-label="What to resolve" title="If your app reads the YAML first and then renders each field, pick the field. Its indentation is removed, as it would be in production."></select>
+            <label class="check"><input id="highlightToggle" type="checkbox" checked> Highlight values</label>
+            <button id="copyBtn" class="btn small primary" type="button">Copy text</button>
+          </div>
+        </div>
+        <pre id="output" class="output" tabindex="0" aria-label="Resolved text"></pre>
+        <div id="notices" class="notices" role="status"></div>
+      </section>
+    </main>
   </div>
+
+  <script id="twig-engine">
+    /*
+     * A small Twig 3 engine: lexer, parser, renderer and static analysis.
+     * Follows the reference PHP implementation's whitespace, precedence and
+     * type-juggling rules so the output matches what production would render.
+     * Mappings are Maps, sequences are Arrays; `undefined` means "not defined".
+     */
+    var TwigEngine = (function () {
+      "use strict";
+
+      function TwigError(message, line, template) {
+        this.name = "TwigError";
+        this.message = message;
+        this.line = line || null;
+        this.template = template || null;
+      }
+      TwigError.prototype = Object.create(Error.prototype);
+
+      function Markup(text) {
+        this.text = text;
+      }
+
+      function TwigDate(ms, zone) {
+        this.ms = ms;
+        this.zone = zone;
+      }
+
+      function MacroSet(template, macros) {
+        this.template = template;
+        this.macros = macros;
+      }
+
+      /* ---------- Lexer ---------- */
+
+      var WS = "[ \\t\\n\\r\\f\\x0B]";
+      var LINE_WS = "[ \\t\\0\\x0B]";
+      var END_VAR = new RegExp(WS + "*(?:-\\}\\}" + WS + "*|~\\}\\}" + LINE_WS + "*|\\}\\})", "y");
+      var END_BLOCK = new RegExp(WS + "*(?:-%\\}" + WS + "*|~%\\}" + LINE_WS + "*|%\\}\\n?)", "y");
+      var END_INTERPOLATION = new RegExp(WS + "*\\}", "y");
+      var END_COMMENT = new RegExp("-#\\}" + WS + "*|~#\\}" + LINE_WS + "*|#\\}\\n?", "g");
+      var RAW_OPEN = new RegExp(WS + "*(verbatim|raw)" + WS + "*(?:-%\\}" + WS + "*|~%\\}" + LINE_WS + "*|%\\})", "y");
+      var NAME = /[a-zA-Z_\x7f-\uffff][a-zA-Z0-9_\x7f-\uffff]*/y;
+      var NUMBER = /[0-9]+(?:_[0-9]+)*(?:\.[0-9]+(?:_[0-9]+)*)?(?:[eE][+-]?[0-9]+(?:_[0-9]+)*)?/y;
+      var STRING = /"([^#"\\]*(?:\\[\s\S][^#"\\]*)*)"|'([^'\\]*(?:\\[\s\S][^'\\]*)*)'/y;
+      var DQ_PART = /[^#"\\]*(?:(?:\\[\s\S]|#(?!\{))[^#"\\]*)*/y;
+      var WORD_OPERATOR = new RegExp(
+        "(?:starts" + WS + "+with|ends" + WS + "+with|has" + WS + "+every|has" + WS + "+some|not" + WS + "+in|is" + WS + "+not" +
+        "|matches|b-and|b-xor|b-or|not|and|xor|or|in|is)(?=[\\s()\\[{])", "y");
+      var SYMBOL = /===|!==|<=>|\.\.\.|\*\*|\/\/|\?\?|\?:|\?\.|\.\.|==|!=|<=|>=|=>|[-+~*\/%<>=|.()[\]{}?:,]/y;
+      var ESCAPES = { f: "\f", n: "\n", r: "\r", t: "\t", v: "\x0B" };
+
+      function matchAt(regex, text, position) {
+        regex.lastIndex = position;
+        return regex.exec(text);
+      }
+
+      function unescapeString(text) {
+        return text.replace(/\\(x[0-9a-fA-F]{1,2}|[0-7]{1,3}|#\{|[\s\S])/g, function (_, code) {
+          if (ESCAPES[code]) {
+            return ESCAPES[code];
+          }
+          if (/^x[0-9a-fA-F]/.test(code)) {
+            return String.fromCharCode(parseInt(code.slice(1), 16));
+          }
+          if (/^[0-7]/.test(code)) {
+            return String.fromCharCode(parseInt(code, 8) % 256);
+          }
+          return code;
+        });
+      }
+
+      function lex(source, template) {
+        var chunks = [];
+        var lineStarts = [0];
+        var legacy = [];
+        var position = 0;
+
+        for (var i = 0; i < source.length; i += 1) {
+          if (source.charCodeAt(i) === 10) {
+            lineStarts.push(i + 1);
+          }
+        }
+
+        function lineAt(offset) {
+          var low = 0;
+          var high = lineStarts.length - 1;
+          while (low < high) {
+            var middle = (low + high + 1) >> 1;
+            if (lineStarts[middle] <= offset) {
+              low = middle;
+            } else {
+              high = middle - 1;
+            }
+          }
+          return low + 1;
+        }
+
+        function fail(message, offset) {
+          throw new TwigError(message, lineAt(offset), template);
+        }
+
+        // Reads expression tokens up to `end`, which only counts outside brackets.
+        function lexExpression(start, end, what) {
+          var tokens = [];
+          var brackets = [];
+          var cursor = start;
+          var match;
+
+          function push(type, value, length) {
+            tokens.push({ type: type, value: value, start: cursor, end: cursor + length, line: lineAt(cursor) });
+            cursor += length;
+          }
+
+          for (;;) {
+            if (!brackets.length && (match = matchAt(end, source, cursor))) {
+              tokens.push({ type: "end", value: "", start: cursor, end: cursor, line: lineAt(cursor) });
+              return { tokens: tokens, next: cursor + match[0].length };
+            }
+
+            while (/[ \t\n\r\f\x0B]/.test(source.charAt(cursor)) && cursor < source.length) {
+              cursor += 1;
+            }
+            if (cursor >= source.length) {
+              fail(brackets.length ? "Unclosed \"" + brackets[brackets.length - 1] + "\"" : "Unclosed " + what, start);
+            }
+
+            var afterAccess = /[.|][ \t\n\r\f\x0B]?$/.test(source.slice(Math.max(start, cursor - 2), cursor));
+            if (!afterAccess && (match = matchAt(WORD_OPERATOR, source, cursor))) {
+              push("op", match[0].replace(/\s+/g, " "), match[0].length);
+              tokens[tokens.length - 1].word = true;
+            } else if ((match = matchAt(NAME, source, cursor))) {
+              push("name", match[0], match[0].length);
+            } else if ((match = matchAt(NUMBER, source, cursor))) {
+              push("number", Number(match[0].replace(/_/g, "")), match[0].length);
+            } else if ((match = matchAt(STRING, source, cursor))) {
+              push("string", unescapeString(match[0].slice(1, -1)), match[0].length);
+            } else if (source.charAt(cursor) === "\"") {
+              lexInterpolated();
+            } else if ((match = matchAt(SYMBOL, source, cursor))) {
+              if ("([{".indexOf(match[0]) !== -1) {
+                brackets.push(match[0]);
+              } else if (")]}".indexOf(match[0]) !== -1) {
+                if (brackets.pop() !== { ")": "(", "]": "[", "}": "{" }[match[0]]) {
+                  fail("Unexpected \"" + match[0] + "\"", cursor);
+                }
+              }
+              push("op", match[0], match[0].length);
+            } else if (source.charAt(cursor) === "#") {
+              while (cursor < source.length && source.charAt(cursor) !== "\n") {
+                cursor += 1;
+              }
+            } else {
+              fail("Unexpected character \"" + source.charAt(cursor) + "\"", cursor);
+            }
+          }
+
+          function lexInterpolated() {
+            var open = cursor;
+            var parts = [];
+            var inner = cursor + 1;
+            for (;;) {
+              var text = matchAt(DQ_PART, source, inner)[0];
+              if (text) {
+                parts.push(unescapeString(text));
+              }
+              inner += text.length;
+              if (source.charAt(inner) === "\"") {
+                push("interpolated", parts, inner + 1 - open);
+                return;
+              }
+              if (source.substr(inner, 2) !== "#{") {
+                fail("Unclosed string", open);
+              }
+              var nested = lexExpression(inner + 2, END_INTERPOLATION, "string interpolation");
+              parts.push(nested.tokens);
+              inner = nested.next;
+            }
+          }
+        }
+
+        function pushText(text, offset) {
+          if (text) {
+            chunks.push({ type: "text", value: text, line: lineAt(offset), start: offset });
+          }
+        }
+
+        function trimBefore(text, marker) {
+          if (marker === "-") {
+            return text.replace(/[ \t\n\r\0\x0B]+$/, "");
+          }
+          return marker === "~" ? text.replace(/[ \t\0\x0B]+$/, "") : text;
+        }
+
+        var opening = /(\{\{|\{%|\{#)([-~])?/g;
+        while (position < source.length) {
+          opening.lastIndex = position;
+          var open = opening.exec(source);
+          if (!open) {
+            pushText(source.slice(position), position);
+            break;
+          }
+
+          pushText(trimBefore(source.slice(position, open.index), open[2]), position);
+          var inside = open.index + open[0].length;
+
+          if (open[1] === "{#") {
+            END_COMMENT.lastIndex = inside;
+            var commentEnd = END_COMMENT.exec(source);
+            if (!commentEnd) {
+              fail("Unclosed comment", open.index);
+            }
+            position = commentEnd.index + commentEnd[0].length;
+            continue;
+          }
+
+          var raw = open[1] === "{%" ? matchAt(RAW_OPEN, source, inside) : null;
+          if (raw) {
+            if (raw[1] === "raw") {
+              legacy.push({ line: lineAt(open.index), message: "The \"raw\" tag was removed in Twig 3; use \"verbatim\"" });
+            }
+            var rawEnd = new RegExp("\\{%([-~])?" + WS + "*end" + raw[1] + WS + "*(?:-%\\}" + WS + "*|~%\\}" + LINE_WS + "*|%\\})", "g");
+            rawEnd.lastIndex = inside + raw[0].length;
+            var close = rawEnd.exec(source);
+            if (!close) {
+              fail("Unclosed \"" + raw[1] + "\" block", open.index);
+            }
+            pushText(trimBefore(source.slice(inside + raw[0].length, close.index), close[1]), inside + raw[0].length);
+            position = close.index + close[0].length;
+            continue;
+          }
+
+          var isVariable = open[1] === "{{";
+          var result = lexExpression(inside, isVariable ? END_VAR : END_BLOCK, isVariable ? "variable" : "tag");
+          chunks.push({
+            type: isVariable ? "print" : "tag",
+            tokens: result.tokens,
+            line: lineAt(open.index),
+            start: open.index
+          });
+          position = result.next;
+        }
+
+        return { chunks: chunks, legacy: legacy, lastLine: lineStarts.length };
+      }
+
+      /* ---------- Parser ---------- */
+
+      // operator: [precedence, right-associative]
+      var BINARY = {
+        "?:": [5, true], "??": [300, true], "or": [10], "xor": [12], "and": [15],
+        "b-or": [16], "b-xor": [17], "b-and": [18],
+        "==": [20], "!=": [20], "<=>": [20], "<": [20], ">": [20], ">=": [20], "<=": [20], "===": [20], "!==": [20],
+        "not in": [20], "in": [20], "matches": [20], "starts with": [20], "ends with": [20], "has some": [20], "has every": [20],
+        "..": [25], "+": [30], "-": [30], "~": [40], "*": [60], "/": [60], "//": [60], "%": [60], "**": [200, true]
+      };
+      var SPECIAL_INFIX = { "?": 0, "=": 0, "is": 100, "is not": 100, "=>": 250, "|": 512, ".": 512, "?.": 512, "[": 512, "(": 512 };
+      var TWO_WORD_TESTS = { "same as": true, "divisible by": true };
+
+      function parseTemplate(source, templateName) {
+        var lexed = lex(source, templateName);
+        var chunks = lexed.chunks;
+        var chunkIndex = 0;
+        var tokens = [];
+        var tokenIndex = 0;
+        var conditionCounts = {};
+        var template = {
+          name: templateName,
+          source: source,
+          body: [],
+          blocks: {},
+          macros: {},
+          parent: null,
+          legacy: lexed.legacy
+        };
+
+        function fail(message, line) {
+          throw new TwigError(message, line || (tokens[tokenIndex] && tokens[tokenIndex].line), templateName);
+        }
+
+        function peek(offset) {
+          return tokens[Math.min(tokenIndex + (offset || 0), tokens.length - 1)];
+        }
+
+        function next() {
+          var token = tokens[tokenIndex];
+          tokenIndex = Math.min(tokenIndex + 1, tokens.length - 1);
+          return token;
+        }
+
+        function isOp(value, offset) {
+          var token = peek(offset);
+          return token.type === "op" && token.value === value;
+        }
+
+        function isName(value, offset) {
+          var token = peek(offset);
+          return token.type === "name" && (value === undefined || token.value === value);
+        }
+
+        function accept(type, value) {
+          var token = peek();
+          if (token.type === type && token.value === value) {
+            next();
+            return true;
+          }
+          return false;
+        }
+
+        function describe(token) {
+          return token.type === "end" ? "end of tag" : "\"" + (token.type === "interpolated" ? "string" : token.value) + "\"";
+        }
+
+        function expectOp(value) {
+          if (!accept("op", value)) {
+            fail("Expected \"" + value + "\" but found " + describe(peek()));
+          }
+        }
+
+        function expectName() {
+          var token = next();
+          if (token.type !== "name") {
+            fail("Expected a name but found " + describe(token), token.line);
+          }
+          return token.value;
+        }
+
+        function expectEnd() {
+          if (peek().type !== "end") {
+            fail("Unexpected " + describe(peek()));
+          }
+        }
+
+        function node(kind, start, line, fields) {
+          fields.kind = kind;
+          fields.start = start;
+          fields.end = tokenIndex ? tokens[tokenIndex - 1].end : start;
+          fields.line = line;
+          return fields;
+        }
+
+        function textOf(expression) {
+          return source.slice(expression.start, expression.end).replace(/\s+/g, " ").trim();
+        }
+
+        function parseExpression(minimum) {
+          var left = parsePrefix();
+          for (;;) {
+            var token = peek();
+            if (token.type !== "op") {
+              return left;
+            }
+            var precedence = BINARY[token.value] ? BINARY[token.value][0] : SPECIAL_INFIX[token.value];
+            if (precedence === undefined || precedence < (minimum || 0)) {
+              return left;
+            }
+            next();
+            left = parseInfix(left, token, precedence);
+          }
+        }
+
+        function parseInfix(left, token, precedence) {
+          var start = left.start;
+          var line = token.line;
+
+          if (BINARY[token.value]) {
+            if (token.value === "??") {
+              needSimple(left, "??", line);
+            }
+            var right = parseExpression(BINARY[token.value][1] ? precedence : precedence + 1);
+            return node("binary", start, line, { op: token.value, left: left, right: right });
+          }
+
+          switch (token.value) {
+            case "?":
+              if (accept("op", ":")) {
+                return node("binary", start, line, { op: "?:", left: left, right: parseExpression(5) });
+              }
+              var yes = parseExpression(0);
+              var no = accept("op", ":") ? parseExpression(0) : null;
+              return node("conditional", start, line, { test: left, yes: yes, no: no });
+
+            case "=":
+              if (left.kind !== "name") {
+                fail("Only simple variable names can be assigned here", line);
+              }
+              return node("assign", start, line, { name: left.name, value: parseExpression(0) });
+
+            case "is":
+            case "is not":
+              return parseTest(left, token.value === "is not");
+
+            case "=>":
+              var names = left.kind === "list" ? left.items : [left];
+              names.forEach(function (item) {
+                if (item.kind !== "name") {
+                  fail("Arrow function arguments must be names", line);
+                }
+              });
+              return node("arrow", start, line, {
+                params: names.map(function (item) { return item.name; }),
+                body: parseExpression(0)
+              });
+
+            case "|":
+              return parseFilter(left);
+
+            case ".":
+            case "?.":
+              return parseDot(left, token.value === "?.");
+
+            case "[":
+              return parseBrackets(left);
+
+            default:
+              if (left.kind !== "name") {
+                fail("Only functions can be called", line);
+              }
+              tokenIndex -= 1;
+              return node("call", start, line, { name: left.name, args: parseArguments() });
+          }
+        }
+
+        function parseFilter(left) {
+          var token = next();
+          if (token.type !== "name" && !token.word) {
+            fail("Expected a filter name but found " + describe(token), token.line);
+          }
+          var name = token.value;
+          while (isOp(".") && peek(1).type === "name") {
+            next();
+            name += "." + next().value;
+          }
+          var args = isOp("(") ? parseArguments() : [];
+          return node("filter", left.start, token.line, { target: left, name: name, args: args });
+        }
+
+        function parseTest(left, negated) {
+          var line = peek().line;
+          var name = expectName();
+          if (peek().type === "name" && TWO_WORD_TESTS[name + " " + peek().value]) {
+            name += " " + next().value;
+          }
+          var args = [];
+          if (isOp("(")) {
+            args = parseArguments();
+          } else if (TWO_WORD_TESTS[name]) {
+            args = [{ value: parseExpression(100) }];
+          }
+          if (name === "defined") {
+            needSimple(left, "is defined", line);
+          }
+          return node("test", left.start, line, { target: left, name: name, args: args, negated: negated });
+        }
+
+        function needSimple(expression, operator, line) {
+          if (!/^(name|attribute|call|constant|array)$/.test(expression.kind)) {
+            fail("\"" + operator + "\" only works with simple variables, not \"" + textOf(expression) + "\"", line);
+          }
+        }
+
+        function parseDot(left, nullSafe) {
+          var token = next();
+          var key;
+          if (token.type === "op" && token.value === "(") {
+            key = parseExpression(0);
+            expectOp(")");
+          } else if (token.type === "name" || token.type === "number" || token.word) {
+            key = node("constant", token.start, token.line, { value: token.value });
+          } else {
+            fail("Expected an attribute name but found " + describe(token), token.line);
+          }
+          var args = isOp("(") ? parseArguments() : null;
+          return node("attribute", left.start, token.line, { target: left, key: key, args: args, nullSafe: nullSafe });
+        }
+
+        function parseBrackets(left) {
+          var line = peek().line;
+          var from = null;
+          if (!isOp(":")) {
+            from = parseExpression(0);
+          }
+          if (accept("op", ":")) {
+            var length = isOp("]") ? null : parseExpression(0);
+            expectOp("]");
+            var zero = { kind: "constant", value: 0, line: line };
+            var args = [{ value: from || zero }];
+            if (length) {
+              args.push({ value: length });
+            }
+            return node("filter", left.start, line, { target: left, name: "slice", args: args });
+          }
+          expectOp("]");
+          return node("attribute", left.start, line, { target: left, key: from, args: null, nullSafe: false });
+        }
+
+        function parseArguments() {
+          var args = [];
+          expectOp("(");
+          while (!isOp(")")) {
+            if (args.length) {
+              expectOp(",");
+              if (isOp(")")) {
+                break;
+              }
+            }
+            if (accept("op", "...")) {
+              args.push({ value: parseExpression(0), spread: true });
+            } else if (peek().type === "name" && (isOp("=", 1) || isOp(":", 1))) {
+              var name = next().value;
+              next();
+              args.push({ name: name, value: parseExpression(0) });
+            } else {
+              args.push({ value: parseExpression(0) });
+            }
+          }
+          expectOp(")");
+          return args;
+        }
+
+        function parsePrefix() {
+          var token = peek();
+          var start = token.start;
+          var line = token.line;
+
+          if (token.type === "op") {
+            if (token.value === "not" || token.value === "-" || token.value === "+") {
+              next();
+              return node("unary", start, line, { op: token.value, value: parseExpression(token.value === "not" ? 50 : 500) });
+            }
+            if (token.value === "(") {
+              return parseGroup();
+            }
+            if (token.value === "[") {
+              return parseSequence();
+            }
+            if (token.value === "{") {
+              return parseMapping();
+            }
+            if (!token.word) {
+              fail("Unexpected " + describe(token));
+            }
+          }
+
+          next();
+          if (token.type === "number" || token.type === "string") {
+            return node("constant", start, line, { value: token.value });
+          }
+          if (token.type === "interpolated") {
+            if (token.value.length === 1 && typeof token.value[0] === "string") {
+              return node("constant", start, line, { value: token.value[0] });
+            }
+            return node("interpolated", start, line, { parts: token.value.map(parseInterpolatedPart) });
+          }
+          if (token.type === "end") {
+            fail("Expected an expression but found the end of the tag", line);
+          }
+
+          var literal = { "true": true, "TRUE": true, "false": false, "FALSE": false, "null": null, "NULL": null, "none": null, "NONE": null };
+          if (Object.prototype.hasOwnProperty.call(literal, token.value)) {
+            return node("constant", start, line, { value: literal[token.value] });
+          }
+          return node("name", start, line, { name: token.value });
+        }
+
+        function parseInterpolatedPart(part) {
+          if (typeof part === "string") {
+            return { kind: "constant", value: part };
+          }
+          var savedTokens = tokens;
+          var savedIndex = tokenIndex;
+          tokens = part;
+          tokenIndex = 0;
+          var expression = parseExpression(0);
+          expectEnd();
+          tokens = savedTokens;
+          tokenIndex = savedIndex;
+          return expression;
+        }
+
+        function parseGroup() {
+          var start = next().start;
+          var line = peek().line;
+          if (accept("op", ")")) {
+            return node("list", start, line, { items: [] });
+          }
+          var first = parseExpression(0);
+          if (!isOp(",")) {
+            expectOp(")");
+            if (first.kind === "name" && isOp("=>")) {
+              return node("list", start, line, { items: [first] });
+            }
+            return first;
+          }
+          var items = [first];
+          while (accept("op", ",")) {
+            items.push(parseExpression(0));
+          }
+          expectOp(")");
+          if (!isOp("=>")) {
+            fail("Unexpected \",\" inside parentheses", line);
+          }
+          return node("list", start, line, { items: items });
+        }
+
+        function parseSequence() {
+          var open = next();
+          var items = [];
+          while (!isOp("]")) {
+            if (items.length) {
+              expectOp(",");
+              if (isOp("]")) {
+                break;
+              }
+            }
+            var spread = accept("op", "...");
+            items.push({ key: null, value: parseExpression(0), spread: spread });
+          }
+          expectOp("]");
+          return node("array", open.start, open.line, { items: items, mapping: false });
+        }
+
+        function parseMapping() {
+          var open = next();
+          var items = [];
+          while (!isOp("}")) {
+            if (items.length) {
+              expectOp(",");
+              if (isOp("}")) {
+                break;
+              }
+            }
+            if (accept("op", "...")) {
+              items.push({ key: null, value: parseExpression(0), spread: true });
+              continue;
+            }
+            var token = peek();
+            var key;
+            if (isOp("(")) {
+              key = parseExpression(0);
+            } else if (token.type === "name" || token.type === "string" || token.type === "number" || token.word) {
+              next();
+              key = node("constant", token.start, token.line, { value: token.value });
+              if (token.type === "name" && (isOp(",") || isOp("}"))) {
+                items.push({ key: key, value: node("name", token.start, token.line, { name: token.value }) });
+                continue;
+              }
+            } else {
+              fail("A mapping key must be a string, a number, a name, or an expression in parentheses");
+            }
+            expectOp(":");
+            items.push({ key: key, value: parseExpression(0) });
+          }
+          expectOp("}");
+          return node("array", open.start, open.line, { items: items, mapping: true });
+        }
+
+        /* Statements */
+
+        function parseBody(stopTags, opener) {
+          var nodes = [];
+          while (chunkIndex < chunks.length) {
+            var chunk = chunks[chunkIndex];
+            chunkIndex += 1;
+
+            if (chunk.type === "text") {
+              nodes.push({ kind: "text", value: chunk.value, line: chunk.line });
+              continue;
+            }
+
+            tokens = chunk.tokens;
+            tokenIndex = 0;
+
+            if (chunk.type === "print") {
+              var expression = parseExpression(0);
+              expectEnd();
+              nodes.push({ kind: "print", expression: expression, label: textOf(expression), line: chunk.line });
+              continue;
+            }
+
+            var tagToken = next();
+            if (tagToken.type !== "name") {
+              fail("A tag must start with a tag name", chunk.line);
+            }
+            var tag = tagToken.value;
+
+            if (stopTags && stopTags.indexOf(tag) !== -1) {
+              return { nodes: nodes, stop: tag, line: chunk.line };
+            }
+            if (tag === "elsif") {
+              fail("Twig has no \"elsif\" tag; use \"elseif\"", chunk.line);
+            }
+            if (/^(end(if|for|set|with|block|macro|apply|filter|embed|autoescape|sandbox|verbatim|raw|spaceless|cache|guard)|else|elseif)$/.test(tag)) {
+              fail("Unexpected \"" + tag + "\" tag" + (opener ? " (expecting the end of \"" + opener.tag + "\" opened at line " + opener.line + ")" : ""), chunk.line);
+            }
+
+            var statement = Object.prototype.hasOwnProperty.call(statements, tag) ? statements[tag](chunk.line) : unknownTag(tag, chunk.line);
+            if (statement) {
+              statement.line = chunk.line;
+              nodes.push(statement);
+            }
+          }
+
+          if (stopTags) {
+            fail("Unclosed \"" + opener.tag + "\" tag", opener.line);
+          }
+          return { nodes: nodes, stop: null };
+        }
+
+        function bodyUntil(tag, line, optionalName) {
+          expectEnd();
+          var result = parseBody(["end" + tag], { tag: tag, line: line });
+          if (optionalName && isName(optionalName)) {
+            next();
+          }
+          expectEnd();
+          return result.nodes;
+        }
+
+        function unknownTag(tag, line) {
+          tokenIndex = tokens.length - 1;
+          return { kind: "unknown", tag: tag, line: line };
+        }
+
+        function legacyNote(line, message) {
+          template.legacy.push({ line: line, message: message });
+        }
+
+        function parseIncludeOptions(statement) {
+          if (isName("ignore")) {
+            next();
+            if (expectName() !== "missing") {
+              fail("Expected \"ignore missing\"");
+            }
+            statement.ignoreMissing = true;
+          }
+          if (isName("with")) {
+            next();
+            statement.variables = parseExpression(0);
+          }
+          if (isName("only")) {
+            next();
+            statement.only = true;
+          }
+          expectEnd();
+          return statement;
+        }
+
+        function filterChain() {
+          var target = { kind: "captured", start: peek().start, end: peek().start };
+          target = parseFilter(target);
+          while (accept("op", "|")) {
+            target = parseFilter(target);
+          }
+          return target;
+        }
+
+        function ignored() {
+          tokenIndex = tokens.length - 1;
+          return null;
+        }
+
+        var statements = {
+          "if": function (line) {
+            var branches = [];
+            var test = parseExpression(0);
+            var label = textOf(test);
+            var number = conditionCounts[label] = (conditionCounts[label] || 0) + 1;
+            var opener = { tag: "if", line: line };
+            var branchLine = line;
+            for (;;) {
+              expectEnd();
+              var result = parseBody(["elseif", "else", "endif"], opener);
+              branches.push({ test: test, body: result.nodes, label: test ? textOf(test) : "else", line: branchLine });
+              if (result.stop === "endif") {
+                break;
+              }
+              if (!test) {
+                fail("Unexpected \"" + result.stop + "\" after \"else\"", result.line);
+              }
+              test = result.stop === "elseif" ? parseExpression(0) : null;
+              branchLine = result.line;
+            }
+            expectEnd();
+            return { kind: "if", id: (templateName || "") + "|" + label + "|" + number, branches: branches };
+          },
+
+          "for": function (line) {
+            var statement = { kind: "for", keyName: null, valueName: expectName(), filter: null, otherwise: null };
+            if (accept("op", ",")) {
+              statement.keyName = statement.valueName;
+              statement.valueName = expectName();
+            }
+            expectOp("in");
+            statement.sequence = parseExpression(0);
+            if (isName("if")) {
+              next();
+              legacyNote(line, "\"for … if\" was removed in Twig 3; use the \"filter\" filter");
+              statement.filter = parseExpression(0);
+            }
+            expectEnd();
+            var result = parseBody(["else", "endfor"], { tag: "for", line: line });
+            statement.body = result.nodes;
+            if (result.stop === "else") {
+              expectEnd();
+              statement.otherwise = parseBody(["endfor"], { tag: "for", line: line }).nodes;
+            }
+            expectEnd();
+            return statement;
+          },
+
+          "set": function (line) {
+            var names = [expectName()];
+            while (accept("op", ",")) {
+              names.push(expectName());
+            }
+            if (accept("op", "=")) {
+              var values = [parseExpression(0)];
+              while (accept("op", ",")) {
+                values.push(parseExpression(0));
+              }
+              expectEnd();
+              if (values.length !== names.length) {
+                fail("\"set\" needs the same number of variables and values", line);
+              }
+              return { kind: "set", names: names, values: values };
+            }
+            if (names.length > 1) {
+              fail("A block \"set\" can only define one variable", line);
+            }
+            return { kind: "set", names: names, body: bodyUntil("set", line) };
+          },
+
+          "with": function (line) {
+            var statement = { kind: "with", variables: null, only: false };
+            if (peek().type !== "end") {
+              if (!isName("only")) {
+                statement.variables = parseExpression(0);
+              }
+              if (isName("only")) {
+                next();
+                statement.only = true;
+              }
+            }
+            statement.body = bodyUntil("with", line);
+            return statement;
+          },
+
+          "block": function (line) {
+            var name = expectName();
+            var body;
+            if (template.blocks[name]) {
+              fail("The block \"" + name + "\" has already been defined at line " + template.blocks[name].line, line);
+            }
+            template.blocks[name] = { line: line };
+            if (peek().type !== "end") {
+              var expression = parseExpression(0);
+              expectEnd();
+              body = [{ kind: "print", expression: expression, label: textOf(expression), line: line }];
+            } else {
+              body = bodyUntil("block", line, name);
+            }
+            template.blocks[name] = { body: body, line: line };
+            return { kind: "block", name: name };
+          },
+
+          "macro": function (line) {
+            var name = expectName();
+            var params = [];
+            expectOp("(");
+            while (!isOp(")")) {
+              if (params.length) {
+                expectOp(",");
+                if (isOp(")")) {
+                  break;
+                }
+              }
+              var rest = accept("op", "...");
+              var param = { name: expectName(), value: null, rest: rest };
+              if (accept("op", "=") || accept("op", ":")) {
+                param.value = parseExpression(0);
+              }
+              params.push(param);
+            }
+            expectOp(")");
+            template.macros[name] = { name: name, params: params, line: line };
+            template.macros[name].body = bodyUntil("macro", line, name);
+            return { kind: "macro", name: name };
+          },
+
+          "import": function () {
+            var from = parseExpression(0);
+            if (!isName("as")) {
+              fail("Expected \"as\"");
+            }
+            next();
+            var statement = { kind: "import", from: from, alias: expectName() };
+            expectEnd();
+            return statement;
+          },
+
+          "from": function () {
+            var statement = { kind: "from", from: parseExpression(0), names: [] };
+            if (!isName("import")) {
+              fail("Expected \"import\"");
+            }
+            do {
+              next();
+              var name = expectName();
+              var alias = name;
+              if (isName("as")) {
+                next();
+                alias = expectName();
+              }
+              statement.names.push({ name: name, alias: alias });
+            } while (isOp(","));
+            expectEnd();
+            return statement;
+          },
+
+          "include": function () {
+            return parseIncludeOptions({ kind: "include", template: parseExpression(0) });
+          },
+
+          "embed": function (line) {
+            var statement = parseIncludeOptions({ kind: "embed", template: parseExpression(0) });
+            // The embed body is its own template that extends the embedded one.
+            var outer = template;
+            template = { name: templateName, source: source, body: [], blocks: {}, macros: {}, parent: statement.template, legacy: outer.legacy };
+            statement.child = template;
+            statement.child.body = bodyUntil("embed", line);
+            template = outer;
+            return statement;
+          },
+
+          "extends": function (line) {
+            if (template.parent) {
+              fail("Multiple \"extends\" tags are not allowed", line);
+            }
+            template.parent = parseExpression(0);
+            expectEnd();
+            return null;
+          },
+
+          "use": function () {
+            var statement = { kind: "use", template: parseExpression(0) };
+            tokenIndex = tokens.length - 1;
+            return statement;
+          },
+
+          "apply": function (line) {
+            var chain = filterChain();
+            return { kind: "apply", chain: chain, body: bodyUntil("apply", line) };
+          },
+
+          "filter": function (line) {
+            legacyNote(line, "The \"filter\" tag was removed in Twig 3; use \"apply\"");
+            var chain = filterChain();
+            return { kind: "apply", chain: chain, body: bodyUntil("filter", line) };
+          },
+
+          "spaceless": function (line) {
+            legacyNote(line, "The \"spaceless\" tag was removed in Twig 3; use the \"spaceless\" filter");
+            var chain = { kind: "filter", target: { kind: "captured" }, name: "spaceless", args: [], line: line };
+            return { kind: "apply", chain: chain, body: bodyUntil("spaceless", line) };
+          },
+
+          "autoescape": function (line) {
+            var strategy = peek().type === "end" ? "html" : parseExpression(0).value;
+            return { kind: "autoescape", strategy: strategy === true ? "html" : strategy, body: bodyUntil("autoescape", line) };
+          },
+
+          "sandbox": function (line) {
+            return { kind: "group", body: bodyUntil("sandbox", line) };
+          },
+
+          "cache": function (line) {
+            ignored();
+            return { kind: "group", body: bodyUntil("cache", line) };
+          },
+
+          "do": function () {
+            var expression = parseExpression(0);
+            expectEnd();
+            return { kind: "do", expression: expression };
+          },
+
+          "flush": ignored,
+          "deprecated": ignored,
+          "types": ignored
+        };
+
+        template.body = parseBody(null, null).nodes;
+        return template;
+      }
+
+      /* ---------- Values (PHP semantics) ---------- */
+
+      var NUMERIC = /^[ \t\n\r\v\f]*[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?[ \t\n\r\v\f]*$/;
+      var INTEGER_KEY = /^(?:0|-?[1-9]\d{0,14})$/;
+
+      function plain(value) {
+        return value instanceof Markup ? value.text : value === undefined ? null : value;
+      }
+
+      function isIterable(value) {
+        return Array.isArray(value) || value instanceof Map;
+      }
+
+      function outKey(key) {
+        return INTEGER_KEY.test(key) ? Number(key) : key;
+      }
+
+      function toKey(value) {
+        value = plain(value);
+        if (value === null) {
+          return "";
+        }
+        if (typeof value === "boolean") {
+          return value ? "1" : "0";
+        }
+        return typeof value === "number" ? String(Math.trunc(value)) : String(value);
+      }
+
+      function entriesOf(value) {
+        if (Array.isArray(value)) {
+          return value.map(function (item, index) { return [index, item]; });
+        }
+        if (value instanceof Map) {
+          return Array.from(value, function (entry) { return [outKey(entry[0]), entry[1]]; });
+        }
+        return [];
+      }
+
+      function valuesOf(value) {
+        return entriesOf(value).map(function (entry) { return entry[1]; });
+      }
+
+      // PHP arrays are one type; a run of keys 0..n-1 is a sequence.
+      function fromEntries(entries) {
+        var sequential = entries.every(function (entry, index) { return entry[0] === index; });
+        if (sequential) {
+          return entries.map(function (entry) { return entry[1]; });
+        }
+        return new Map(entries.map(function (entry) { return [toKey(entry[0]), entry[1]]; }));
+      }
+
+      // Renumbers integer keys and keeps string keys, like array_merge().
+      function renumber(entries) {
+        var result = new Map();
+        var index = 0;
+        entries.forEach(function (entry) {
+          if (typeof entry[0] === "number") {
+            result.set(String(index), entry[1]);
+            index += 1;
+          } else {
+            result.set(entry[0], entry[1]);
+          }
+        });
+        return fromEntries(entriesOf(result));
+      }
+
+      function fromJson(value) {
+        if (Array.isArray(value)) {
+          return value.map(fromJson);
+        }
+        if (value && typeof value === "object") {
+          return fromEntries(Object.keys(value).map(function (key) { return [outKey(key), fromJson(value[key])]; }));
+        }
+        return value;
+      }
+
+      function formatNumber(value) {
+        if (isNaN(value)) {
+          return "NAN";
+        }
+        if (!isFinite(value)) {
+          return value > 0 ? "INF" : "-INF";
+        }
+        if (Number.isSafeInteger(value)) {
+          return String(value);
+        }
+        var rounded = Number(value.toPrecision(14));
+        if (Math.abs(rounded) >= 1e15 || Math.abs(rounded) < 1e-4) {
+          var parts = rounded.toExponential().split("e");
+          return (parts[0].indexOf(".") === -1 ? parts[0] + ".0" : parts[0]) + "E" + parts[1];
+        }
+        return String(rounded);
+      }
+
+      function toText(value) {
+        value = plain(value);
+        if (value === null || value === false) {
+          return "";
+        }
+        if (value === true) {
+          return "1";
+        }
+        if (typeof value === "number") {
+          return formatNumber(value);
+        }
+        if (isIterable(value)) {
+          return "Array";
+        }
+        if (value instanceof TwigDate || value instanceof MacroSet || typeof value === "function") {
+          throw new TwigError("This " + typeName(value) + " can't be printed as text");
+        }
+        return String(value);
+      }
+
+      function typeName(value) {
+        value = plain(value);
+        if (value === null) {
+          return "null";
+        }
+        if (isIterable(value)) {
+          return "array";
+        }
+        if (value instanceof TwigDate) {
+          return "date";
+        }
+        if (value instanceof MacroSet) {
+          return "macro set";
+        }
+        return { "boolean": "bool", "number": Number.isInteger(value) ? "int" : "float", "function": "arrow function" }[typeof value] || "string";
+      }
+
+      function toBool(value) {
+        value = plain(value);
+        if (isIterable(value)) {
+          return (value.length === undefined ? value.size : value.length) > 0;
+        }
+        return !(value === null || value === false || value === 0 || value === "" || value === "0");
+      }
+
+      function toNumber(value, operator) {
+        value = plain(value);
+        if (typeof value === "number") {
+          return value;
+        }
+        if (value === null || typeof value === "boolean") {
+          return value ? 1 : 0;
+        }
+        if (typeof value === "string") {
+          if (NUMERIC.test(value)) {
+            return Number(value);
+          }
+          var leading = value.match(/^[ \t\n\r\v\f]*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/);
+          if (leading || !operator) {
+            return leading ? Number(leading[1]) : 0;
+          }
+        }
+        throw new TwigError("Unsupported operand type for \"" + (operator || "number") + "\": " + typeName(value) +
+          (typeof value === "string" ? " \"" + value + "\"" : ""));
+      }
+
+      // PHP's (float) cast, which never fails.
+      function toFloat(value) {
+        return isIterable(plain(value)) ? (toBool(value) ? 1 : 0) : toNumber(value);
+      }
+
+      function order(a, b) {
+        return a < b ? -1 : a > b ? 1 : 0;
+      }
+
+      // PHP 8's loose <=>.
+      function compare(a, b) {
+        a = plain(a);
+        b = plain(b);
+        if (a instanceof TwigDate && b instanceof TwigDate) {
+          return order(a.ms, b.ms);
+        }
+        if (typeof a === "string" && b === null) {
+          return a === "" ? 0 : 1;
+        }
+        if (a === null && typeof b === "string") {
+          return b === "" ? 0 : -1;
+        }
+        if (a === null || b === null || typeof a === "boolean" || typeof b === "boolean") {
+          return order(toBool(a) ? 1 : 0, toBool(b) ? 1 : 0);
+        }
+        if (isIterable(a) || isIterable(b)) {
+          if (!isIterable(a)) {
+            return -1;
+          }
+          if (!isIterable(b)) {
+            return 1;
+          }
+          var left = entriesOf(a);
+          var right = new Map(entriesOf(b));
+          if (left.length !== right.size) {
+            return order(left.length, right.size);
+          }
+          for (var i = 0; i < left.length; i += 1) {
+            if (!right.has(left[i][0])) {
+              return 1;
+            }
+            var result = compare(left[i][1], right.get(left[i][0]));
+            if (result) {
+              return result;
+            }
+          }
+          return 0;
+        }
+        if (typeof a === "string" && typeof b === "string") {
+          return NUMERIC.test(a) && NUMERIC.test(b) ? order(Number(a), Number(b)) : order(a, b);
+        }
+        if (typeof a === "number" && typeof b === "string") {
+          return NUMERIC.test(b) ? order(a, Number(b)) : order(formatNumber(a), b);
+        }
+        if (typeof a === "string" && typeof b === "number") {
+          return NUMERIC.test(a) ? order(Number(a), b) : order(a, formatNumber(b));
+        }
+        return order(a, b);
+      }
+
+      function identical(a, b) {
+        a = plain(a);
+        b = plain(b);
+        if (isIterable(a) && isIterable(b)) {
+          var left = entriesOf(a);
+          var right = entriesOf(b);
+          return left.length === right.length && left.every(function (entry, index) {
+            return entry[0] === right[index][0] && identical(entry[1], right[index][1]);
+          });
+        }
+        return a === b;
+      }
+
+      function contains(needle, haystack) {
+        needle = plain(needle);
+        haystack = plain(haystack);
+        if (typeof haystack === "string") {
+          return (typeof needle === "string" || typeof needle === "number") && haystack.indexOf(toText(needle)) !== -1;
+        }
+        return valuesOf(haystack).some(function (item) { return compare(needle, item) === 0; });
+      }
+
+      function roundHalfUp(value, precision) {
+        var factor = Math.pow(10, Math.abs(precision));
+        var scaled = Number((precision >= 0 ? value * factor : value / factor).toPrecision(15));
+        var rounded = scaled < 0 ? -Math.round(-scaled) : Math.round(scaled);
+        return (precision >= 0 ? rounded / factor : rounded * factor) + 0;
+      }
+
+      function fixed(value, decimals) {
+        return roundHalfUp(value, decimals).toFixed(Math.min(decimals, 100));
+      }
+
+      function phpRegex(pattern) {
+        var text = toText(pattern).trim();
+        var open = text.charAt(0);
+        var close = { "(": ")", "[": "]", "{": "}", "<": ">" }[open] || open;
+        var end = text.lastIndexOf(close);
+        if (!open || /[a-zA-Z0-9\\\s]/.test(open) || end < 1) {
+          throw new TwigError("Regexp \"" + text + "\" needs delimiters, for example \"/" + text + "/\"");
+        }
+        var body = text.slice(1, end).replace(/\\A/g, "^").replace(/\\[zZ]/g, "$");
+        var flags = text.slice(end + 1);
+        var inline = body.match(/^\(\?([imsx]+)\)/);
+        if (inline) {
+          body = body.slice(inline[0].length);
+          flags += inline[1];
+        }
+        if (flags.indexOf("x") !== -1) {
+          body = body.replace(/\\[\s\S]|\[(?:\\[\s\S]|[^\]])*\]|\s+|#[^\n]*/g, function (part) { return /^[\s#]/.test(part) ? "" : part; });
+        }
+        var jsFlags = "imsu".split("").filter(function (flag) { return flags.indexOf(flag) !== -1; }).join("");
+        try {
+          return new RegExp(body, jsFlags);
+        } catch (error) {
+          throw new TwigError("Regexp \"" + text + "\" can't be evaluated here: " + error.message);
+        }
+      }
+
+      /* ---------- Dates (UTC unless a timezone is given) ---------- */
+
+      var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+      function zoneOffset(ms, zone) {
+        var fixedOffset = /^([+-])(\d\d):?(\d\d)$/.exec(zone);
+        if (fixedOffset) {
+          return (fixedOffset[1] === "-" ? -1 : 1) * (Number(fixedOffset[2]) * 60 + Number(fixedOffset[3])) * 60000;
+        }
+        if (zone === "UTC") {
+          return 0;
+        }
+        var parts = {};
+        try {
+          new Intl.DateTimeFormat("en-US", {
+            timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric"
+          }).formatToParts(new Date(ms)).forEach(function (part) { parts[part.type] = Number(part.value); });
+        } catch (error) {
+          throw new TwigError("Unknown or bad timezone (" + zone + ")");
+        }
+        return Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second) - Math.floor(ms / 1000) * 1000;
+      }
+
+      function parseDate(value, now, zone) {
+        value = plain(value);
+        if (value instanceof TwigDate) {
+          return zone === null ? value : new TwigDate(value.ms, zone);
+        }
+        var target = zone || "UTC";
+        if (value === null) {
+          return new TwigDate(now, target);
+        }
+        var text = toText(value).trim();
+        if (/^@?-?\d+$/.test(text)) {
+          return new TwigDate(Number(text.replace("@", "")) * 1000, target);
+        }
+        return new TwigDate(shiftDate(text, now), target);
+      }
+
+      function shiftDate(text, base) {
+        var date = new Date(base);
+        var rest = text.toLowerCase();
+        var iso = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[t ]+(\d{1,2}):(\d{2})(?::(\d{2})(?:\.(\d{1,6}))?)?)?\s*(z|utc|[+-]\d{2}:?\d{2})?/.exec(rest);
+        if (iso) {
+          date = new Date(Date.UTC(iso[1], iso[2] - 1, iso[3], iso[4] || 0, iso[5] || 0, iso[6] || 0));
+          if (iso[8] && /^[+-]/.test(iso[8])) {
+            date = new Date(date.getTime() - zoneOffset(0, iso[8]));
+          }
+          rest = rest.slice(iso[0].length);
+        }
+
+        var pattern = /^[\s,]*(?:(now)|(today|midnight)|(tomorrow)|(yesterday)|(noon)|(?:([+-]?)\s*(\d+)|(next|last|previous|an?))\s*(sec(?:ond)?|min(?:ute)?|hour|day|week|fortnight|month|year)s?(\s+ago)?)(?![a-z])/;
+        while (rest.trim()) {
+          var match = pattern.exec(rest);
+          if (!match) {
+            var native = iso ? NaN : Date.parse(text + " UTC");
+            if (isNaN(native)) {
+              throw new TwigError("The date \"" + text + "\" isn't supported by this preview; try a format like 2025-01-31 or \"+1 day\"");
+            }
+            return native;
+          }
+          rest = rest.slice(match[0].length);
+          if (match[2] || match[3] || match[4] || match[5]) {
+            date.setUTCHours(match[5] ? 12 : 0, 0, 0, 0);
+            date.setUTCDate(date.getUTCDate() + (match[3] ? 1 : match[4] ? -1 : 0));
+          } else if (!match[1]) {
+            var amount = match[8] ? (/^(last|previous)$/.test(match[8]) ? -1 : 1) : Number(match[7]);
+            if ((match[6] === "-") !== Boolean(match[10])) {
+              amount = -amount;
+            }
+            switch (match[9].slice(0, 3)) {
+              case "sec": date.setTime(date.getTime() + amount * 1000); break;
+              case "min": date.setTime(date.getTime() + amount * 60000); break;
+              case "hou": date.setTime(date.getTime() + amount * 3600000); break;
+              case "day": date.setUTCDate(date.getUTCDate() + amount); break;
+              case "wee": date.setUTCDate(date.getUTCDate() + amount * 7); break;
+              case "for": date.setUTCDate(date.getUTCDate() + amount * 14); break;
+              case "mon": date.setUTCMonth(date.getUTCMonth() + amount); break;
+              default: date.setUTCFullYear(date.getUTCFullYear() + amount);
+            }
+          }
+        }
+        return date.getTime();
+      }
+
+      function formatDate(date, format) {
+        var offset = zoneOffset(date.ms, date.zone);
+        var local = new Date(date.ms + offset);
+        var year = local.getUTCFullYear();
+        var month = local.getUTCMonth();
+        var day = local.getUTCDate();
+        var weekday = local.getUTCDay();
+        var hour = local.getUTCHours();
+
+        function pad(value, length) {
+          return String(value).padStart(length || 2, "0");
+        }
+
+        function zoneText(colon) {
+          var minutes = Math.abs(offset) / 60000;
+          return (offset < 0 ? "-" : "+") + pad(Math.floor(minutes / 60)) + colon + pad(minutes % 60);
+        }
+
+        function isoWeek() {
+          var thursday = new Date(Date.UTC(year, month, day + 4 - (weekday || 7)));
+          var start = Date.UTC(thursday.getUTCFullYear(), 0, 1);
+          return { year: thursday.getUTCFullYear(), week: Math.ceil(((thursday - start) / 86400000 + 1) / 7) };
+        }
+
+        var leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+        var codes = {
+          d: function () { return pad(day); },
+          D: function () { return DAY_NAMES[weekday].slice(0, 3); },
+          j: function () { return day; },
+          l: function () { return DAY_NAMES[weekday]; },
+          N: function () { return weekday || 7; },
+          S: function () { return day % 100 >= 11 && day % 100 <= 13 ? "th" : { 1: "st", 2: "nd", 3: "rd" }[day % 10] || "th"; },
+          w: function () { return weekday; },
+          z: function () { return Math.round((Date.UTC(year, month, day) - Date.UTC(year, 0, 1)) / 86400000); },
+          W: function () { return pad(isoWeek().week); },
+          o: function () { return isoWeek().year; },
+          F: function () { return MONTH_NAMES[month]; },
+          m: function () { return pad(month + 1); },
+          M: function () { return MONTH_NAMES[month].slice(0, 3); },
+          n: function () { return month + 1; },
+          t: function () { return new Date(Date.UTC(year, month + 1, 0)).getUTCDate(); },
+          L: function () { return leap ? 1 : 0; },
+          Y: function () { return pad(year, 4); },
+          y: function () { return pad(year % 100); },
+          a: function () { return hour < 12 ? "am" : "pm"; },
+          A: function () { return hour < 12 ? "AM" : "PM"; },
+          g: function () { return hour % 12 || 12; },
+          G: function () { return hour; },
+          h: function () { return pad(hour % 12 || 12); },
+          H: function () { return pad(hour); },
+          i: function () { return pad(local.getUTCMinutes()); },
+          s: function () { return pad(local.getUTCSeconds()); },
+          u: function () { return pad(local.getUTCMilliseconds(), 3) + "000"; },
+          v: function () { return pad(local.getUTCMilliseconds(), 3); },
+          e: function () { return date.zone; },
+          T: function () { return /^[+-]/.test(date.zone) ? zoneText(":") : zoneAbbreviation(date); },
+          I: function () { return 0; },
+          O: function () { return zoneText(""); },
+          P: function () { return zoneText(":"); },
+          p: function () { return offset ? zoneText(":") : "Z"; },
+          Z: function () { return offset / 1000; },
+          U: function () { return Math.floor(date.ms / 1000); },
+          c: function () { return formatDate(date, "Y-m-d\\TH:i:sP"); },
+          r: function () { return formatDate(date, "D, d M Y H:i:s O"); }
+        };
+
+        return format.replace(/\\([\s\S])|([a-zA-Z])/g, function (all, escaped, code) {
+          return escaped !== undefined ? escaped : codes[code] ? codes[code]() : code;
+        });
+      }
+
+      function zoneAbbreviation(date) {
+        if (date.zone === "UTC") {
+          return "UTC";
+        }
+        return new Intl.DateTimeFormat("en-US", { timeZone: date.zone, timeZoneName: "short" }).formatToParts(new Date(date.ms))
+          .filter(function (part) { return part.type === "timeZoneName"; })[0].value;
+      }
+
+      /* ---------- Escaping and text helpers ---------- */
+
+      function escapeText(text, strategy) {
+        if (!strategy || text === "") {
+          return text;
+        }
+        if (strategy === "html") {
+          return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+        if (strategy === "js") {
+          var short = { "\\": "\\\\", "/": "\\/", "\b": "\\b", "\f": "\\f", "\n": "\\n", "\r": "\\r", "\t": "\\t" };
+          return text.replace(/[^a-zA-Z0-9,._]/g, function (character) {
+            return short[character] || "\\u" + character.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0");
+          });
+        }
+        if (strategy === "url") {
+          return urlEncode(text);
+        }
+        if (strategy === "css") {
+          return text.replace(/[^a-zA-Z0-9]/gu, function (character) { return "\\" + character.codePointAt(0).toString(16).toUpperCase() + " "; });
+        }
+        if (strategy === "html_attr") {
+          var named = { "\"": "&quot;", "&": "&amp;", "<": "&lt;", ">": "&gt;" };
+          return text.replace(/[^a-zA-Z0-9,.\-_]/gu, function (character) {
+            var code = character.codePointAt(0).toString(16).toUpperCase();
+            return named[character] || "&#x" + (code.length < 2 ? "0" + code : code.length === 3 ? "0" + code : code) + ";";
+          });
+        }
+        throw new TwigError("Invalid escaping strategy \"" + strategy + "\"");
+      }
+
+      function urlEncode(text) {
+        return encodeURIComponent(text).replace(/[!'()*]/g, function (character) {
+          return "%" + character.charCodeAt(0).toString(16).toUpperCase();
+        });
+      }
+
+      function trimText(text, mask, side) {
+        mask = (mask === null ? " \t\n\r\0\x0B" : mask).replace(/([\s\S])\.\.([\s\S])/g, function (_, from, to) {
+          var range = "";
+          for (var code = from.charCodeAt(0); code <= to.charCodeAt(0); code += 1) {
+            range += String.fromCharCode(code);
+          }
+          return range;
+        });
+        var start = 0;
+        var end = text.length;
+        while (side !== "right" && start < end && mask.indexOf(text.charAt(start)) !== -1) {
+          start += 1;
+        }
+        while (side !== "left" && end > start && mask.indexOf(text.charAt(end - 1)) !== -1) {
+          end -= 1;
+        }
+        return text.slice(start, end);
+      }
+
+      function titleCase(text) {
+        var inWord = false;
+        return Array.from(text).map(function (character) {
+          if (character.toLowerCase() !== character.toUpperCase()) {
+            var result = inWord ? character.toLowerCase() : character.toUpperCase();
+            inWord = true;
+            return result;
+          }
+          if (!/['.:\u00AD\u00B7\u2018\u2019\u2024\u2027]|\p{Mn}|\p{Me}|\p{Cf}|\p{Lm}|\p{Sk}/u.test(character)) {
+            inWord = false;
+          }
+          return character;
+        }).join("");
+      }
+
+      function sprintf(format, values) {
+        var index = 0;
+        return format.replace(/%(?:(\d+)\$)?([-+ 0]|'[\s\S])*(\d+)?(?:\.(\d+))?([bcdeEfFgGosuxX%])/g, function (all, position, _, width, precision, type) {
+          if (type === "%") {
+            return "%";
+          }
+          var flags = all.slice(1).replace(/^\d+\$/, "").match(/^(?:[-+ 0]|'[\s\S])*/)[0];
+          var slot = position ? Number(position) - 1 : index++;
+          if (slot >= values.length) {
+            throw new TwigError("The \"format\" filter needs at least " + (slot + 1) + " values for \"" + format + "\"");
+          }
+          var value = values[slot];
+          var text;
+          switch (type) {
+            case "d": text = String(Math.trunc(toNumber(value))); break;
+            case "u": text = String(Math.trunc(toNumber(value))); break;
+            case "f":
+            case "F": text = fixed(toNumber(value), precision === undefined ? 6 : Number(precision)); break;
+            case "e":
+            case "E":
+              text = toNumber(value).toExponential(precision === undefined ? 6 : Number(precision));
+              text = type === "E" ? text.toUpperCase() : text;
+              break;
+            case "g":
+            case "G": text = String(Number(toNumber(value).toPrecision(precision === undefined ? 6 : Number(precision) || 1))); break;
+            case "x": text = Math.trunc(toNumber(value)).toString(16); break;
+            case "X": text = Math.trunc(toNumber(value)).toString(16).toUpperCase(); break;
+            case "o": text = Math.trunc(toNumber(value)).toString(8); break;
+            case "b": text = Math.trunc(toNumber(value)).toString(2); break;
+            case "c": text = String.fromCharCode(toNumber(value)); break;
+            default: text = toText(value); text = precision === undefined ? text : text.slice(0, Number(precision));
+          }
+          var custom = flags.match(/'([\s\S])/);
+          var left = flags.replace(/'[\s\S]/g, "").indexOf("-") !== -1;
+          var zero = flags.replace(/'[\s\S]/g, "").indexOf("0") !== -1;
+          if (flags.indexOf("+") !== -1 && /[dfFeEgG]/.test(type) && text.charAt(0) !== "-") {
+            text = "+" + text;
+          }
+          var fill = custom ? custom[1] : zero ? "0" : " ";
+          var length = Number(width || 0);
+          if (left) {
+            return text.padEnd(length, fill === "0" && /[dfFeEgG]/.test(type) ? "0" : fill);
+          }
+          if (fill === "0" && /^[+-]/.test(text) && type !== "s") {
+            return text.charAt(0) + text.slice(1).padStart(length - 1, "0");
+          }
+          return text.padStart(length, fill);
+        });
+      }
+
+      var JSON_FLAGS = {
+        JSON_HEX_TAG: 1, JSON_HEX_AMP: 2, JSON_HEX_APOS: 4, JSON_HEX_QUOT: 8, JSON_FORCE_OBJECT: 16, JSON_NUMERIC_CHECK: 32,
+        JSON_UNESCAPED_SLASHES: 64, JSON_PRETTY_PRINT: 128, JSON_UNESCAPED_UNICODE: 256, JSON_PARTIAL_OUTPUT_ON_ERROR: 512,
+        JSON_PRESERVE_ZERO_FRACTION: 1024, JSON_UNESCAPED_LINE_TERMINATORS: 2048, JSON_THROW_ON_ERROR: 4194304
+      };
+
+      function encodeJson(value, flags, indent) {
+        value = plain(value);
+        indent = indent || "";
+        if (value === null || typeof value === "boolean") {
+          return String(value);
+        }
+        if (typeof value === "number") {
+          return String(value).replace(/e\+?/, "e+").replace("e+-", "e-");
+        }
+        if (isIterable(value)) {
+          var list = Array.isArray(value) && !(flags & 16);
+          var entries = entriesOf(value);
+          var brackets = list ? "[]" : "{}";
+          if (!entries.length) {
+            return brackets;
+          }
+          var pretty = flags & 128;
+          var inner = indent + "    ";
+          var parts = entries.map(function (entry) {
+            var prefix = list ? "" : encodeJson(String(entry[0]), flags & ~32) + (pretty ? ": " : ":");
+            return (pretty ? "\n" + inner : "") + prefix + encodeJson(entry[1], flags, inner);
+          });
+          return brackets.charAt(0) + parts.join(",") + (pretty ? "\n" + indent : "") + brackets.charAt(1);
+        }
+        if (value instanceof TwigDate) {
+          return encodeJson(fromJson({ date: formatDate(value, "Y-m-d H:i:s.u"), timezone_type: 3, timezone: value.zone }), flags, indent);
+        }
+        if (flags & 32 && NUMERIC.test(value)) {
+          return encodeJson(Number(value), flags, indent);
+        }
+        var text = JSON.stringify(toText(value));
+        if (!(flags & 64)) {
+          text = text.replace(/\//g, "\\/");
+        }
+        if (!(flags & 256)) {
+          text = text.replace(/[\x7f-\uffff]/g, function (character) {
+            return character === "\x7f" ? character : "\\u" + character.charCodeAt(0).toString(16).padStart(4, "0");
+          });
+        }
+        [[1, /</g, "\\u003C"], [1, />/g, "\\u003E"], [2, /&/g, "\\u0026"], [4, /'/g, "\\u0027"]].forEach(function (rule) {
+          if (flags & rule[0]) {
+            text = text.replace(rule[1], rule[2]);
+          }
+        });
+        return flags & 8 ? text.slice(0, 1) + text.slice(1, -1).replace(/\\"/g, "\\u0022") + text.slice(-1) : text;
+      }
+
+      /* ---------- Built-in filters and functions ---------- */
+
+      function needIterable(value, name) {
+        if (!isIterable(value)) {
+          throw new TwigError("The \"" + name + "\" filter expects a sequence or a mapping, got \"" + typeName(value) + "\"");
+        }
+        return value;
+      }
+
+      function slice(value, start, length, preserveKeys) {
+        var source = isIterable(value) ? entriesOf(value) : Array.from(toText(value));
+        start = toNumber(start);
+        var from = start < 0 ? Math.max(0, source.length + start) : start;
+        var to = length === null ? source.length : toNumber(length) < 0 ? source.length + toNumber(length) : from + toNumber(length);
+        var part = source.slice(from, Math.max(from, to));
+        if (!isIterable(value)) {
+          return part.join("");
+        }
+        return preserveKeys ? fromEntries(part) : renumber(part);
+      }
+
+      function range(low, high, step) {
+        low = plain(low);
+        high = plain(high);
+        var letters = typeof low === "string" && typeof high === "string" && low && high && !NUMERIC.test(low) && !NUMERIC.test(high);
+        var from = letters ? low.charCodeAt(0) : toNumber(low);
+        var to = letters ? high.charCodeAt(0) : toNumber(high);
+        step = Math.abs(toNumber(step)) || 1;
+        var count = Math.floor(Math.abs(to - from) / step + 1e-9) + 1;
+        if (count > 100000) {
+          throw new TwigError("The range " + from + ".." + to + " is too large to preview");
+        }
+        var result = [];
+        for (var i = 0; i < count; i += 1) {
+          var value = from + (to < from ? -1 : 1) * i * step;
+          result.push(letters ? String.fromCharCode(value) : value);
+        }
+        return result;
+      }
+
+      function extreme(args, direction) {
+        var values = args.length === 1 && isIterable(args[0]) ? valuesOf(args[0]) : args;
+        if (!values.length) {
+          throw new TwigError("\"max\" and \"min\" need at least one value");
+        }
+        return values.reduce(function (best, value) { return compare(value, best) * direction > 0 ? value : best; });
+      }
+
+      function field(item, key) {
+        key = toKey(key);
+        if (Array.isArray(item)) {
+          return INTEGER_KEY.test(key) ? item[Number(key)] : undefined;
+        }
+        return item instanceof Map ? item.get(key) : undefined;
+      }
+
+      function textFilter(transform) {
+        return function (value) { return transform(toText(value)); };
+      }
+
+      // name: [parameter names, implementation(value, args, runtime)]
+      var FILTERS = {
+        "abs": [[], function (value) { return Math.abs(toNumber(value, "abs")); }],
+        "batch": [["size", "fill", "preserve_keys"], function (value, args) {
+          var entries = entriesOf(needIterable(value, "batch"));
+          var size = Math.ceil(toNumber(args[0]));
+          var keep = args[2] === undefined || toBool(args[2]);
+          var result = [];
+          for (var i = 0; size > 0 && i < entries.length; i += size) {
+            var chunk = entries.slice(i, i + size);
+            result.push(keep ? chunk : chunk.map(function (entry, index) { return [index, entry[1]]; }));
+          }
+          if (result.length && plain(args[1]) !== null) {
+            var last = result[result.length - 1];
+            var nextKey = last.reduce(function (most, entry) { return typeof entry[0] === "number" ? Math.max(most, entry[0] + 1) : most; }, 0);
+            while (last.length < size) {
+              last.push([nextKey, args[1]]);
+              nextKey += 1;
+            }
+          }
+          return result.map(fromEntries);
+        }],
+        "capitalize": [[], textFilter(function (text) {
+          var characters = Array.from(text);
+          return characters.length ? characters[0].toUpperCase() + characters.slice(1).join("").toLowerCase() : "";
+        })],
+        "column": [["name", "index"], function (value, args) {
+          var entries = [];
+          valuesOf(needIterable(value, "column")).forEach(function (item) {
+            var cell = field(item, args[0]);
+            if (cell !== undefined) {
+              var key = plain(args[1]) === null ? undefined : field(item, args[1]);
+              entries.push([key === undefined ? entries.length : outKey(toKey(key)), cell]);
+            }
+          });
+          return fromEntries(entries);
+        }],
+        "convert_encoding": [["to", "from"], function (value) { return toText(value); }],
+        "date": [["format", "timezone"], function (value, args, runtime) {
+          var format = plain(args[0]) === null ? "F j, Y H:i" : toText(args[0]);
+          return formatDate(parseDate(value, runtime.now, dateZone(args[1])), format);
+        }],
+        "date_modify": [["modifier"], function (value, args, runtime) {
+          var date = parseDate(value, runtime.now, "UTC");
+          return new TwigDate(shiftDate(toText(args[0]), date.ms), date.zone);
+        }],
+        "default": [["default"], function (value, args) { return isEmpty(value) ? (args[0] === undefined ? "" : args[0]) : value; }],
+        "escape": [["strategy", "charset", "autoescape"], function (value, args) {
+          value = plain(value);
+          return typeof value === "string" ? escapeText(value, plain(args[0]) === null ? "html" : toText(args[0])) : value;
+        }],
+        "filter": [["arrow"], function (value, args) {
+          return fromEntries(entriesOf(needIterable(value, "filter")).filter(function (entry) { return toBool(args[0](entry[1], entry[0])); }));
+        }],
+        "find": [["arrow"], function (value, args) {
+          var found = entriesOf(needIterable(value, "find")).filter(function (entry) { return toBool(args[0](entry[1], entry[0])); })[0];
+          return found ? found[1] : null;
+        }],
+        "first": [[], function (value) {
+          var part = slice(value, 0, 1, false);
+          return isIterable(part) ? (valuesOf(part).length ? valuesOf(part)[0] : false) : part;
+        }],
+        "format": [null, function (value, args) { return sprintf(toText(value), args); }],
+        "invoke": [null, function (value, args) { return value.apply(null, args); }],
+        "join": [["glue", "and"], function (value, args) {
+          var items = (isIterable(value) ? valuesOf(value) : plain(value) === null ? [] : [value]).map(toText);
+          var glue = args[0] === undefined ? "" : toText(args[0]);
+          var and = plain(args[1]);
+          if (and === null || toText(and) === glue || items.length < 2) {
+            return items.join(glue);
+          }
+          return items.slice(0, -1).join(glue) + toText(and) + items[items.length - 1];
+        }],
+        "json_encode": [["flags", "depth"], function (value, args) { return encodeJson(value, args[0] === undefined ? 0 : toNumber(args[0])); }],
+        "keys": [[], function (value) { return entriesOf(value).map(function (entry) { return entry[0]; }); }],
+        "last": [[], function (value) {
+          var part = slice(value, -1, 1, false);
+          return isIterable(part) ? (valuesOf(part).length ? valuesOf(part)[0] : false) : part;
+        }],
+        "length": [[], function (value) { return isIterable(value) ? entriesOf(value).length : Array.from(toText(value)).length; }],
+        "lower": [[], textFilter(function (text) { return text.toLowerCase(); })],
+        "map": [["arrow"], function (value, args) {
+          return fromEntries(entriesOf(needIterable(value, "map")).map(function (entry) { return [entry[0], args[0](entry[1], entry[0])]; }));
+        }],
+        "merge": [null, function (value, args) {
+          return renumber([value].concat(args).reduce(function (all, part) { return all.concat(entriesOf(needIterable(part, "merge"))); }, []));
+        }],
+        "nl2br": [[], textFilter(function (text) { return text.replace(/\n/g, "<br />\n"); })],
+        "number_format": [["decimal", "decimal_point", "thousand_sep"], function (value, args) {
+          var decimals = plain(args[0]) === null ? 0 : toNumber(args[0]);
+          var point = plain(args[1]) === null ? "." : toText(args[1]);
+          var separator = plain(args[2]) === null ? "," : toText(args[2]);
+          var parts = fixed(toFloat(value), Math.max(0, decimals)).split(".");
+          var sign = parts[0].charAt(0) === "-" ? "-" : "";
+          var digits = parts[0].replace("-", "").replace(/\B(?=(\d{3})+$)/g, function () { return separator; });
+          return sign + digits + (parts[1] ? point + parts[1] : "");
+        }],
+        "raw": [[], function (value) { return value; }],
+        "reduce": [["arrow", "initial"], function (value, args) {
+          return entriesOf(needIterable(value, "reduce")).reduce(function (carry, entry) {
+            return args[0](carry, entry[1], entry[0]);
+          }, args[1] === undefined ? null : args[1]);
+        }],
+        "replace": [["from"], function (value, args) {
+          var pairs = new Map(entriesOf(needIterable(args[0], "replace")).map(function (entry) { return [String(entry[0]), toText(entry[1])]; }));
+          var needles = Array.from(pairs.keys()).filter(Boolean).sort(function (a, b) { return b.length - a.length; });
+          if (!needles.length) {
+            return toText(value);
+          }
+          var pattern = needles.map(function (needle) { return needle.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&"); }).join("|");
+          return toText(value).replace(new RegExp(pattern, "g"), function (needle) { return pairs.get(needle); });
+        }],
+        "reverse": [["preserve_keys"], function (value, args) {
+          if (!isIterable(value)) {
+            return Array.from(toText(value)).reverse().join("");
+          }
+          var entries = entriesOf(value).reverse();
+          return args[0] !== undefined && toBool(args[0]) ? fromEntries(entries) : renumber(entries);
+        }],
+        "round": [["precision", "method"], function (value, args) {
+          var precision = args[0] === undefined ? 0 : toNumber(args[0]);
+          var method = args[1] === undefined ? "common" : toText(args[1]);
+          var number = toFloat(value);
+          if (method === "common") {
+            return roundHalfUp(number, precision);
+          }
+          if (method !== "ceil" && method !== "floor") {
+            throw new TwigError("The \"round\" filter only supports the \"common\", \"ceil\", and \"floor\" methods");
+          }
+          return Math[method](number * Math.pow(10, precision)) / Math.pow(10, precision);
+        }],
+        "shuffle": [[], function (value) {
+          var items = isIterable(value) ? valuesOf(value) : Array.from(toText(value));
+          for (var i = items.length - 1; i > 0; i -= 1) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var swap = items[i];
+            items[i] = items[j];
+            items[j] = swap;
+          }
+          return isIterable(value) ? items : items.join("");
+        }],
+        "slice": [["start", "length", "preserve_keys"], function (value, args) {
+          return slice(value, args[0], args[1] === undefined ? null : plain(args[1]), args[2] !== undefined && toBool(args[2]));
+        }],
+        "sort": [["arrow"], function (value, args) {
+          return fromEntries(entriesOf(needIterable(value, "sort")).sort(function (a, b) {
+            return args[0] ? toNumber(args[0](a[1], b[1])) : compare(a[1], b[1]);
+          }));
+        }],
+        "spaceless": [[], textFilter(function (text) { return trimText(text.replace(/>\s+</g, "><"), null, "both"); })],
+        "split": [["delimiter", "limit"], function (value, args) {
+          var text = toText(value);
+          var delimiter = toText(args[0]);
+          var limit = plain(args[1]) === null ? null : toNumber(args[1]);
+          if (delimiter === "") {
+            var characters = Array.from(text);
+            var groups = [];
+            for (var i = 0; i < characters.length; i += Math.max(1, limit || 1)) {
+              groups.push(characters.slice(i, i + Math.max(1, limit || 1)).join(""));
+            }
+            return groups.length ? groups : [""];
+          }
+          var parts = text.split(delimiter);
+          if (limit === null || limit > 0 && parts.length <= limit) {
+            return parts;
+          }
+          if (limit < 0) {
+            return parts.slice(0, limit);
+          }
+          limit = limit || 1;
+          return parts.slice(0, limit - 1).concat(parts.slice(limit - 1).join(delimiter));
+        }],
+        "striptags": [["allowable_tags"], function (value, args) {
+          var allowed = plain(args[0]) === null ? [] : (isIterable(args[0]) ? valuesOf(args[0]).map(toText) : toText(args[0]).match(/[a-z0-9]+/gi) || []);
+          return toText(value).replace(/<!--[\s\S]*?-->|<\/?([a-z!?][a-z0-9]*)\b(?:"[^"]*"|'[^']*'|[^'">])*>/gi, function (tag, name) {
+            return name && allowed.indexOf(name.toLowerCase()) !== -1 ? tag : "";
+          });
+        }],
+        "title": [[], textFilter(titleCase)],
+        "trim": [["character_mask", "side"], function (value, args) {
+          var result = trimText(toText(value), plain(args[0]) === null ? null : toText(args[0]), args[1] === undefined ? "both" : toText(args[1]));
+          return value instanceof Markup && plain(args[0]) === null ? new Markup(result) : result;
+        }],
+        "upper": [[], textFilter(function (text) { return text.toUpperCase(); })],
+        "url_encode": [[], function (value) {
+          if (!isIterable(value)) {
+            return urlEncode(toText(value));
+          }
+          return queryPairs(value, "").join("&");
+        }]
+      };
+      FILTERS.e = FILTERS.escape;
+
+      var FUNCTIONS = {
+        "cycle": [["values", "position"], function (args) {
+          var values = valuesOf(args[0]);
+          if (!values.length) {
+            throw new TwigError("The \"cycle\" function expects a non-empty sequence");
+          }
+          return values[toNumber(args[1]) % values.length];
+        }],
+        "date": [["date", "timezone"], function (args, runtime) {
+          return parseDate(args[0], runtime.now, dateZone(args[1]));
+        }],
+        "max": [null, function (args) { return extreme(args, 1); }],
+        "min": [null, function (args) { return extreme(args, -1); }],
+        "random": [["values", "max"], function (args) {
+          var value = plain(args[0]);
+          if (isIterable(value) || typeof value === "string") {
+            var items = isIterable(value) ? valuesOf(value) : Array.from(value);
+            return items[Math.floor(Math.random() * items.length)];
+          }
+          var low = args[1] === undefined ? 0 : toNumber(value);
+          var high = args[1] === undefined ? (value === null ? 2147483647 : toNumber(value)) : toNumber(args[1]);
+          return Math.min(low, high) + Math.floor(Math.random() * (Math.abs(high - low) + 1));
+        }],
+        "range": [["low", "high", "step"], function (args) { return range(args[0], args[1], args[2] === undefined ? 1 : args[2]); }]
+      };
+      var CONTEXT_FUNCTIONS = { "include": true, "include_only": true, "source": true, "block": true, "parent": true, "attribute": true };
+
+      var TESTS = {
+        "defined": true, "empty": true, "null": true, "none": true, "even": true, "odd": true, "same as": true,
+        "divisible by": true, "iterable": true, "sequence": true, "mapping": true, "true": true
+      };
+
+      function queryPairs(value, prefix) {
+        return entriesOf(value).reduce(function (all, entry) {
+          var key = prefix ? prefix + "[" + entry[0] + "]" : String(entry[0]);
+          var item = plain(entry[1]);
+          if (item === null) {
+            return all;
+          }
+          return all.concat(isIterable(item) ? queryPairs(item, key) : urlEncode(key) + "=" + urlEncode(item === false ? "0" : toText(item)));
+        }, []);
+      }
+
+      function dateZone(value) {
+        value = plain(value);
+        return value === null ? "UTC" : value === false ? null : toText(value);
+      }
+
+      function isEmpty(value) {
+        value = plain(value);
+        return value === null || value === false || value === "" || (isIterable(value) && !toBool(value));
+      }
+
+      function has(object, key) {
+        return Object.prototype.hasOwnProperty.call(object, key);
+      }
+
+      // Values the template asks the application for are keyed by their source text.
+      function externalKey(expression, source) {
+        var text = expression.kind === "test"
+          ? source.slice(expression.target.start, expression.end).replace(/^([\s\S]*?)\sis\s+not\s/, "$1 is ")
+          : source.slice(expression.start, expression.end);
+        return "()" + text.replace(/\s+/g, " ").trim();
+      }
+
+      /* ---------- Renderer ---------- */
+
+      /*
+       * options: context (JSON), templates ({name: source}), escape (false or a strategy),
+       * strict (boolean), now (ms), forced ({if id: branch index, or -1 for none}), name
+       */
+      function render(template, options) {
+        var context = fromJson(options.context || {});
+        var externals = new Map();
+        var variables = new Map();
+        entriesOf(context).forEach(function (entry) {
+          (String(entry[0]).indexOf("()") === 0 ? externals : variables).set(String(entry[0]), entry[1]);
+        });
+
+        var runtime = { now: options.now === undefined || options.now === null ? Date.now() : options.now, escape: options.escape || false };
+        var forced = options.forced || {};
+        var sources = options.templates || {};
+        var parsed = {};
+        var trace = {};
+        var notices = new Map();
+        var missing = new Map();
+        var output = [];
+        var quiet = 0;
+        var depth = 0;
+        var steps = 0;
+        var line = 1;
+        var current = template;
+
+        function notice(type, message, at) {
+          var key = type + message;
+          if (!notices.has(key)) {
+            notices.set(key, { type: type, message: message, line: at || line, template: current.name });
+          }
+        }
+
+        function reportMissing(label, at) {
+          if (quiet) {
+            return;
+          }
+          if (!missing.has(label)) {
+            missing.set(label, { label: label, line: at || line, template: current.name, count: 0 });
+          }
+          missing.get(label).count += 1;
+        }
+
+        function emit(text, type, label) {
+          if (text !== "" || type === "unset") {
+            output.push({ text: text, type: type, label: label || null, line: line, template: current.name });
+          }
+        }
+
+        function capture(run) {
+          var saved = output;
+          output = [];
+          try {
+            run();
+            return output.map(function (segment) { return segment.text; }).join("");
+          } finally {
+            output = saved;
+          }
+        }
+
+        function textValue(text) {
+          return text === "" ? "" : new Markup(text);
+        }
+
+        function loadTemplate(name, ignoreMissing) {
+          var names = isIterable(name) ? valuesOf(name).map(toText) : [toText(name)];
+          for (var i = 0; i < names.length; i += 1) {
+            if (has(sources, names[i])) {
+              parsed[names[i]] = parsed[names[i]] || parseTemplate(sources[names[i]], names[i]);
+              parsed[names[i]].legacy.forEach(function (item) { notice("legacy", names[i] + ": " + item.message, item.line); });
+              return parsed[names[i]];
+            }
+          }
+          if (names[0] !== "" || !ignoreMissing) {
+            notice("template", names.join(", "));
+          }
+          return null;
+        }
+
+        function frame(target, scope, changes) {
+          return Object.assign({
+            template: target, context: scope, blocks: {}, macros: Object.create(null), escape: runtime.escape, block: null
+          }, changes);
+        }
+
+        function inTemplate(target, run) {
+          var savedTemplate = current;
+          var savedLine = line;
+          depth += 1;
+          if (depth > 60) {
+            throw new TwigError("Templates or macros are nested too deeply (is one including itself?)");
+          }
+          current = target;
+          try {
+            return run();
+          } finally {
+            current = savedTemplate;
+            line = savedLine;
+            depth -= 1;
+          }
+        }
+
+        function runTemplate(target, scope, childBlocks, escape) {
+          inTemplate(target, function () {
+            var state = frame(target, scope, { escape: escape });
+            state.blocks = addBlocks(Object.assign({}, childBlocks), target);
+            if (!target.parent) {
+              runNodes(target.body, state);
+              return;
+            }
+            capture(function () {
+              target.body.forEach(function (item) {
+                if (item.kind === "text" && item.value.trim() || item.kind === "print") {
+                  throw new TwigError("A template that extends another one can't include content outside Twig blocks", item.line, target.name);
+                }
+              });
+              runNodes(target.body.filter(function (item) { return item.kind !== "block"; }), state);
+            });
+            var parent = loadTemplate(evaluate(target.parent, state), false);
+            if (parent) {
+              runTemplate(parent, state.context, state.blocks, escape);
+            }
+          });
+        }
+
+        function addBlocks(blocks, target) {
+          Object.keys(target.blocks).forEach(function (name) {
+            blocks[name] = (blocks[name] || []).concat({ body: target.blocks[name].body, template: target });
+          });
+          return blocks;
+        }
+
+        function runBlock(name, level, state) {
+          var entry = (state.blocks[name] || [])[level];
+          if (!entry) {
+            return false;
+          }
+          inTemplate(entry.template, function () {
+            runNodes(entry.body, Object.assign({}, state, {
+              template: entry.template, context: new Map(state.context), block: { name: name, level: level }
+            }));
+          });
+          return true;
+        }
+
+        function macrosOf(target) {
+          // Imports at the top of a template are visible inside its macros.
+          var macros = Object.create(null);
+          target.body.forEach(function (item) {
+            if (item.kind === "import" || item.kind === "from") {
+              importMacros(item, macros, target);
+            }
+          });
+          return new MacroSet(target, macros);
+        }
+
+        function importMacros(item, macros, target) {
+          var isSelf = item.from.kind === "name" && item.from.name === "_self";
+          var source = isSelf ? target : loadTemplate(evaluate(item.from, frame(target, variables)), false);
+          var set = source && (source === target ? new MacroSet(target, macros) : macrosOf(source));
+          if (item.kind === "import") {
+            macros["." + item.alias] = set;
+          } else {
+            item.names.forEach(function (name) { macros[name.alias] = { set: set, name: name.name }; });
+          }
+        }
+
+        function callMacro(set, name, args, state) {
+          if (!set) {
+            return "";
+          }
+          var macro = has(set.template.macros, name) && set.template.macros[name];
+          if (!macro) {
+            throw new TwigError("Macro \"" + name + "\" is not defined" + (set.template.name ? " in template \"" + set.template.name + "\"" : ""));
+          }
+          var positional = [];
+          var named = {};
+          args.forEach(function (arg) {
+            var value = evaluate(arg.value, state);
+            if (arg.spread) {
+              positional = positional.concat(valuesOf(value));
+            } else if (arg.name) {
+              named[arg.name] = value;
+            } else {
+              positional.push(value);
+            }
+          });
+          return inTemplate(set.template, function () {
+            var scope = new Map();
+            var inner = frame(set.template, scope, { macros: set.macros, escape: runtime.escape });
+            macro.params.forEach(function (param, index) {
+              if (param.rest) {
+                scope.set(param.name, positional.slice(index));
+              } else if (has(named, param.name)) {
+                scope.set(param.name, named[param.name]);
+              } else if (index < positional.length) {
+                scope.set(param.name, positional[index]);
+              } else {
+                scope.set(param.name, param.value ? evaluate(param.value, inner) : null);
+              }
+            });
+            scope.set("varargs", positional.slice(macro.params.length));
+            return textValue(capture(function () { runNodes(macro.body, inner); }));
+          });
+        }
+
+        function runNodes(nodes, state) {
+          nodes.forEach(function (item) {
+            steps += 1;
+            if (steps > 500000) {
+              throw new TwigError("This template runs too many steps to preview");
+            }
+            line = item.line;
+            runNode(item, state);
+          });
+        }
+
+        function runNode(item, state) {
+          switch (item.kind) {
+            case "text":
+              emit(item.value, "text");
+              break;
+            case "print":
+              printExpression(item, state);
+              break;
+            case "if":
+              runIf(item, state);
+              break;
+            case "for":
+              runFor(item, state);
+              break;
+            case "set":
+              if (item.body) {
+                // A loop in the body replaces state.context, so capture first.
+                var block = textValue(capture(function () { runNodes(item.body, state); }));
+                state.context.set(item.names[0], block);
+              } else {
+                item.values.map(function (value) { return evaluate(value, state); }).forEach(function (value, index) {
+                  state.context.set(item.names[index], value);
+                });
+              }
+              break;
+            case "with":
+              var outer = state.context;
+              var extra = item.variables ? evaluate(item.variables, state) : [];
+              if (!isIterable(extra)) {
+                throw new TwigError("Variables passed to the \"with\" tag must be a mapping");
+              }
+              state.context = addAll(item.only ? new Map() : new Map(outer), extra);
+              runNodes(item.body, state);
+              state.context = outer;
+              break;
+            case "block":
+              runBlock(item.name, 0, state);
+              break;
+            case "import":
+            case "from":
+              importMacros(item, state.macros, state.template);
+              break;
+            case "include":
+              var included = loadTemplate(evaluate(item.template, state), item.ignoreMissing);
+              var includeScope = includeContext(item, state);
+              if (included) {
+                runTemplate(included, includeScope, {}, runtime.escape);
+              }
+              break;
+            case "embed":
+              runTemplate(item.child, includeContext(item, state), {}, runtime.escape);
+              break;
+            case "use":
+              var used = loadTemplate(evaluate(item.template, state), false);
+              if (used) {
+                addBlocks(state.blocks, used);
+              }
+              break;
+            case "apply":
+              var captured = textValue(capture(function () { runNodes(item.body, state); }));
+              emit(escapeValue(evaluate(item.chain, Object.assign({}, state, { captured: captured })), item.chain, state), "text");
+              break;
+            case "autoescape":
+              var outerEscape = state.escape;
+              state.escape = item.strategy;
+              runNodes(item.body, state);
+              state.escape = outerEscape;
+              break;
+            case "group":
+              runNodes(item.body, state);
+              break;
+            case "do":
+              evaluate(item.expression, state);
+              break;
+            case "unknown":
+              notice("tag", item.tag);
+              break;
+            default:
+          }
+        }
+
+        function addAll(target, values) {
+          entriesOf(values).forEach(function (entry) { target.set(String(entry[0]), entry[1]); });
+          return target;
+        }
+
+        function includeContext(item, state) {
+          var scope = item.only ? new Map() : new Map(state.context);
+          return item.variables ? addAll(scope, evaluate(item.variables, state)) : scope;
+        }
+
+        function runIf(item, state) {
+          var chosen = -1;
+          var isForced = has(forced, item.id);
+          if (isForced) {
+            chosen = forced[item.id];
+          } else {
+            for (var i = 0; i < item.branches.length; i += 1) {
+              line = item.branches[i].line;
+              if (!item.branches[i].test || toBool(evaluate(item.branches[i].test, state))) {
+                chosen = i;
+                break;
+              }
+            }
+          }
+          trace[item.id] = trace[item.id] || {};
+          trace[item.id][chosen] = (trace[item.id][chosen] || 0) + 1;
+          if (item.branches[chosen]) {
+            runNodes(item.branches[chosen].body, state);
+          }
+        }
+
+        function runFor(item, state) {
+          var entries = entriesOf(evaluate(item.sequence, state));
+          var parent = state.context;
+          var scope = new Map(parent);
+          state.context = scope;
+
+          function assign(entry) {
+            if (item.keyName) {
+              scope.set(item.keyName, entry[0]);
+            }
+            scope.set(item.valueName, entry[1]);
+          }
+
+          if (item.filter) {
+            entries = entries.filter(function (entry) {
+              assign(entry);
+              return toBool(evaluate(item.filter, state));
+            });
+          }
+
+          function setLoop(index) {
+            scope.set("loop", new Map([
+              ["parent", parent], ["index", index + 1], ["index0", index],
+              ["revindex", entries.length - index], ["revindex0", entries.length - index - 1],
+              ["first", index === 0], ["last", index === entries.length - 1], ["length", entries.length]
+            ]));
+          }
+
+          setLoop(0);
+          entries.forEach(function (entry, index) {
+            scope = state.context;
+            assign(entry);
+            setLoop(index);
+            runNodes(item.body, state);
+          });
+          if (!entries.length && item.otherwise) {
+            runNodes(item.otherwise, state);
+          }
+
+          // Only variables that existed before the loop keep their new value.
+          scope = state.context;
+          state.context = new Map(parent);
+          parent.forEach(function (value, key) {
+            if (key !== item.keyName && key !== item.valueName && key !== "loop" && scope.has(key)) {
+              state.context.set(key, scope.get(key));
+            }
+          });
+        }
+
+        /* Expressions */
+
+        function printExpression(item, state) {
+          var before = totalMissing();
+          var value = pickBranch(item.expression, state);
+          if (isIterable(plain(value.result))) {
+            notice("array", item.label);
+          }
+          var text = escapeValue(value.result, value.expression, state);
+          if (text === "" && totalMissing() > before) {
+            emit("", "unset", item.label);
+          } else {
+            emit(text, "value", item.label);
+          }
+        }
+
+        function totalMissing() {
+          var total = 0;
+          missing.forEach(function (entry) { total += entry.count; });
+          return total;
+        }
+
+        // Escaping depends on which side of a conditional was printed.
+        function pickBranch(expression, state) {
+          if (expression.kind === "conditional") {
+            var side = toBool(evaluate(expression.test, state)) ? expression.yes : expression.no;
+            return side ? pickBranch(side, state) : { result: "", expression: expression };
+          }
+          if (expression.kind === "binary" && (expression.op === "?:" || expression.op === "??")) {
+            var left = expression.op === "??" ? silently(expression.left, state) : evaluate(expression.left, state);
+            var useLeft = expression.op === "??" ? plain(left) !== null : toBool(left);
+            return useLeft ? { result: left, expression: expression.left } : pickBranch(expression.right, state);
+          }
+          return { result: evaluate(expression, state), expression: expression };
+        }
+
+        // Twig decides this when it compiles the template, so "x|raw|upper" is escaped again.
+        function isSafe(value, expression) {
+          return value instanceof Markup || expression.kind === "constant" ||
+            (expression.kind === "filter" && /^(raw|e|escape|nl2br|spaceless)$/.test(expression.name));
+        }
+
+        function escapeValue(value, expression, state) {
+          return isSafe(value, expression) ? toText(value) : escapeText(toText(value), state.escape);
+        }
+
+        function silently(expression, state) {
+          quiet += 1;
+          try {
+            return evaluateRaw(expression, state);
+          } finally {
+            quiet -= 1;
+          }
+        }
+
+        function evaluate(expression, state) {
+          var value = evaluateRaw(expression, state);
+          return value === undefined ? null : value;
+        }
+
+        function labelOf(expression) {
+          return expression.start === undefined ? "" : current.source.slice(expression.start, expression.end).replace(/\s+/g, " ").trim();
+        }
+
+        function evaluateRaw(expression, state) {
+          switch (expression.kind) {
+            case "constant":
+              return expression.value;
+            case "captured":
+              return state.captured;
+            case "name":
+              return readName(expression, state);
+            case "attribute":
+              return readAttribute(expression, state);
+            case "interpolated":
+              return expression.parts.map(function (part) { return toText(evaluate(part, state)); }).join("");
+            case "array":
+              return buildArray(expression, state);
+            case "conditional":
+              return toBool(evaluate(expression.test, state)) ? evaluate(expression.yes, state) : expression.no ? evaluate(expression.no, state) : "";
+            case "assign":
+              var assigned = evaluate(expression.value, state);
+              state.context.set(expression.name, assigned);
+              return assigned;
+            case "unary":
+              var operand = evaluate(expression.value, state);
+              return expression.op === "not" ? !toBool(operand) : expression.op === "-" ? 0 - toNumber(operand, "-") : toNumber(operand, "+");
+            case "binary":
+              return evaluateBinary(expression, state);
+            case "arrow":
+              return function () {
+                var scope = new Map(state.context);
+                var values = arguments;
+                expression.params.forEach(function (name, index) { scope.set(name, values[index] === undefined ? null : values[index]); });
+                return evaluate(expression.body, Object.assign({}, state, { context: scope }));
+              };
+            case "filter":
+              return applyFilter(expression, state);
+            case "test":
+              var passed = evaluateTest(expression, state);
+              return expression.negated ? !passed : passed;
+            case "call":
+              return callFunction(expression, state);
+            default:
+              throw new TwigError("Unexpected expression");
+          }
+        }
+
+        function readName(expression, state) {
+          switch (expression.name) {
+            case "_self": return new MacroSet(state.template, state.macros);
+            case "_context": return state.context;
+            case "_charset": return "UTF-8";
+            default:
+          }
+          var value = state.context.get(expression.name);
+          if (value === undefined) {
+            if (options.strict && !quiet) {
+              throw new TwigError("Variable \"" + expression.name + "\" does not exist", expression.line);
+            }
+            reportMissing(expression.name, expression.line);
+          }
+          return value;
+        }
+
+        function readAttribute(expression, state) {
+          var target = expression.target;
+          if (target.kind === "name" && "." + target.name in state.macros) {
+            return callMacro(state.macros["." + target.name], toText(evaluate(expression.key, state)), expression.args || [], state);
+          }
+
+          // Only the full path is reported when part of it is missing.
+          var nested = (target.kind === "name" || target.kind === "attribute") && !options.strict;
+          var object = nested ? silently(target, state) : evaluateRaw(target, state);
+          if (object instanceof MacroSet) {
+            return callMacro(object, toText(evaluate(expression.key, state)), expression.args || [], state);
+          }
+          if (expression.nullSafe && plain(object) === null) {
+            return null;
+          }
+          var key = evaluate(expression.key, state);
+          if (object instanceof TwigDate) {
+            if (key === "timestamp" || key === "getTimestamp") {
+              return Math.floor(object.ms / 1000);
+            }
+            if (key === "format" && expression.args) {
+              return formatDate(object, toText(evaluate(expression.args[0].value, state)));
+            }
+          }
+
+          var value = field(plain(object), key);
+          if (value === undefined) {
+            if (options.strict && !quiet) {
+              throw new TwigError(isIterable(object)
+                ? "Key \"" + toText(key) + "\" does not exist in \"" + labelOf(target) + "\""
+                : "Impossible to access an attribute (\"" + toText(key) + "\") on a " + typeName(object) + " variable", expression.line);
+            }
+            reportMissing(labelOf(expression), expression.line);
+          }
+          return value;
+        }
+
+        function buildArray(expression, state) {
+          var entries = new Map();
+          var nextIndex = 0;
+          function put(key, value) {
+            if (key === null) {
+              key = nextIndex;
+            }
+            key = toKey(key);
+            if (INTEGER_KEY.test(key)) {
+              nextIndex = Math.max(nextIndex, Number(key) + 1);
+            }
+            entries.set(key, value);
+          }
+          expression.items.forEach(function (item) {
+            var value = evaluate(item.value, state);
+            if (item.spread) {
+              entriesOf(value).forEach(function (entry) { put(typeof entry[0] === "number" ? null : entry[0], entry[1]); });
+            } else {
+              put(item.key ? evaluate(item.key, state) : null, value);
+            }
+          });
+          return fromEntries(entriesOf(entries));
+        }
+
+        function evaluateBinary(expression, state) {
+          var op = expression.op;
+          if (op === "and" || op === "or") {
+            var first = toBool(evaluate(expression.left, state));
+            return op === "and" ? first && toBool(evaluate(expression.right, state)) : first || toBool(evaluate(expression.right, state));
+          }
+          if (op === "??") {
+            var present = silently(expression.left, state);
+            return plain(present) !== null ? present : evaluate(expression.right, state);
+          }
+          var left = evaluate(expression.left, state);
+          if (op === "?:") {
+            return toBool(left) ? left : evaluate(expression.right, state);
+          }
+          if ((op === "starts with" || op === "ends with") && typeof plain(left) !== "string") {
+            return false;
+          }
+          var right = evaluate(expression.right, state);
+          if (op === "**" && expression.left.kind === "unary" && expression.left.op === "-") {
+            return -Math.pow(-toNumber(left, op), toNumber(right, op)); // PHP applies the sign last.
+          }
+
+          switch (op) {
+            case "xor": return toBool(left) !== toBool(right);
+            case "==": return compare(left, right) === 0;
+            case "!=": return compare(left, right) !== 0;
+            case "===": return identical(left, right);
+            case "!==": return !identical(left, right);
+            case "<=>": return compare(left, right);
+            case "<": return compare(left, right) < 0;
+            case ">": return compare(right, left) < 0;
+            case "<=": return compare(left, right) <= 0;
+            case ">=": return compare(right, left) <= 0;
+            case "in": return contains(left, right);
+            case "not in": return !contains(left, right);
+            case "matches": return phpRegex(right).test(toText(left)) ? 1 : 0;
+            case "starts with":
+            case "ends with":
+              left = plain(left);
+              right = plain(right);
+              return typeof right === "string" && (op === "starts with" ? left.startsWith(right) : left.endsWith(right));
+            case "has some": return entriesOf(left).some(function (entry) { return toBool(right(entry[1], entry[0])); });
+            case "has every": return entriesOf(left).every(function (entry) { return toBool(right(entry[1], entry[0])); });
+            case "..": return range(left, right, 1);
+            case "~":
+              [[left, expression.left], [right, expression.right]].forEach(function (side) {
+                if (isIterable(side[0])) {
+                  notice("array", labelOf(side[1]));
+                }
+              });
+              return toText(left) + toText(right);
+            case "+":
+              if (isIterable(left) && isIterable(right)) {
+                return fromEntries(entriesOf(new Map(entriesOf(right).concat(entriesOf(left)).map(function (entry) { return [String(entry[0]), entry[1]]; }))));
+              }
+              return toNumber(left, op) + toNumber(right, op);
+            case "-": return toNumber(left, op) - toNumber(right, op);
+            case "*": return toNumber(left, op) * toNumber(right, op);
+            case "**": return Math.pow(toNumber(left, op), toNumber(right, op));
+            case "b-or": return toNumber(left, op) | toNumber(right, op);
+            case "b-and": return toNumber(left, op) & toNumber(right, op);
+            case "b-xor": return toNumber(left, op) ^ toNumber(right, op);
+            default:
+          }
+
+          var divisor = toNumber(right, op);
+          var dividend = toNumber(left, op);
+          if (op === "%" ? Math.trunc(divisor) === 0 : divisor === 0) {
+            throw new TwigError(op === "%" ? "Modulo by zero" : "Division by zero");
+          }
+          if (op === "%") {
+            return Math.trunc(dividend) % Math.trunc(divisor) + 0;
+          }
+          return op === "//" ? Math.floor(dividend / divisor) : dividend / divisor;
+        }
+
+        // Matches named arguments to parameter names; names ignore case and underscores.
+        function bindArguments(args, names, what, state) {
+          var values = [];
+          args.forEach(function (arg) {
+            var value = evaluate(arg.value, state);
+            if (arg.spread) {
+              values = values.concat(valuesOf(value));
+            } else if (arg.name) {
+              var wanted = arg.name.replace(/_/g, "").toLowerCase();
+              var index = (names || []).findIndex(function (name) { return name.replace(/_/g, "") === wanted; });
+              if (index === -1) {
+                throw new TwigError("Unknown argument \"" + arg.name + "\" for " + what);
+              }
+              values[index] = value;
+            } else {
+              values.push(value);
+            }
+          });
+          return Array.from(values);
+        }
+
+        function applyFilter(expression, state) {
+          var name = expression.name;
+          if (!has(FILTERS, name)) {
+            notice("filter", name, expression.line);
+            return evaluateRaw(expression.target, state);
+          }
+          var optional = name === "default" && (expression.target.kind === "name" || expression.target.kind === "attribute");
+          var value = optional ? silently(expression.target, state) : evaluate(expression.target, state);
+          var args = bindArguments(expression.args, FILTERS[name][0], "filter \"" + name + "\"", state);
+          if (has({ filter: 1, map: 1, reduce: 1, find: 1 }, name) && typeof args[0] !== "function") {
+            throw new TwigError("The \"" + name + "\" filter needs an arrow function");
+          }
+          if (has({ upper: 1, lower: 1, trim: 1, title: 1, capitalize: 1, replace: 1, split: 1, striptags: 1, nl2br: 1, spaceless: 1 }, name) && isIterable(value)) {
+            throw new TwigError("The \"" + name + "\" filter expects text, got an array");
+          }
+          // These two escape their input even when autoescaping is off.
+          if ((name === "nl2br" || name === "spaceless") && !isSafe(value, expression.target)) {
+            value = escapeText(toText(value), "html");
+          }
+          return FILTERS[name][1](value === undefined ? null : value, args, runtime);
+        }
+
+        function evaluateTest(expression, state) {
+          var target = expression.target;
+          var name = expression.name;
+          if (name === "defined") {
+            if (target.kind === "call" && target.name === "block") {
+              return Boolean(state.blocks[toText(evaluate(target.args[0].value, state))]);
+            }
+            if (target.kind === "attribute" && target.target.kind === "name" && (target.target.name === "_self" || "." + target.target.name in state.macros)) {
+              var set = target.target.name === "_self" ? { template: state.template } : state.macros["." + target.target.name];
+              return Boolean(set) && has(set.template.macros, toText(evaluate(target.key, state)));
+            }
+            if (target.kind === "name" && target.name in state.macros) {
+              return true;
+            }
+            return silently(target, state) !== undefined;
+          }
+          if (!has(TESTS, name)) {
+            return toBool(readExternal(expression, "test", name));
+          }
+
+          var value = evaluate(target, state);
+          var args = expression.args.map(function (arg) { return evaluate(arg.value, state); });
+          switch (name) {
+            case "empty": return isEmpty(value);
+            case "null":
+            case "none": return plain(value) === null;
+            case "even": return Math.trunc(toNumber(value, "%")) % 2 === 0;
+            case "odd": return Math.trunc(toNumber(value, "%")) % 2 !== 0;
+            case "true": return toBool(value);
+            case "same as": return identical(value, args[0]);
+            case "divisible by": return Math.trunc(toNumber(value, "%")) % Math.trunc(toNumber(args[0], "%")) === 0;
+            case "iterable": return isIterable(value);
+            case "sequence": return Array.isArray(value);
+            default: return value instanceof Map;
+          }
+        }
+
+        function readExternal(expression, type, name) {
+          var key = externalKey(expression, current.source);
+          var value = externals.get(key);
+          if (value === undefined) {
+            notice(type, name, expression.line);
+            reportMissing(key.slice(2), expression.line);
+          }
+          return value;
+        }
+
+        function callFunction(expression, state) {
+          var name = expression.name;
+          if (name in state.macros) {
+            return callMacro(state.macros[name].set, state.macros[name].name, expression.args, state);
+          }
+          if (has(FUNCTIONS, name)) {
+            return FUNCTIONS[name][1](bindArguments(expression.args, FUNCTIONS[name][0], "function \"" + name + "\"", state), runtime);
+          }
+
+          var args;
+          switch (name) {
+            case "include":
+            case "include_only":
+              args = bindArguments(expression.args, name === "include"
+                ? ["template", "variables", "with_context", "ignore_missing", "sandboxed"]
+                : ["template", "variables", "ignore_missing", "sandboxed"], "function \"" + name + "\"", state);
+              var keepContext = name === "include" && (args[2] === undefined || toBool(args[2]));
+              var target = loadTemplate(args[0], toBool(args[name === "include" ? 3 : 2]));
+              var scope = addAll(keepContext ? new Map(state.context) : new Map(), args[1] === undefined ? [] : args[1]);
+              return target ? textValue(capture(function () { runTemplate(target, scope, {}, runtime.escape); })) : "";
+            case "source":
+              var wanted = toText(evaluate(expression.args[0].value, state));
+              if (has(sources, wanted)) {
+                return textValue(sources[wanted]);
+              }
+              notice("template", wanted);
+              return "";
+            case "block":
+              var blockName = toText(evaluate(expression.args[0].value, state));
+              return textValue(capture(function () {
+                if (!runBlock(blockName, 0, state)) {
+                  throw new TwigError("Block \"" + blockName + "\" is not defined");
+                }
+              }));
+            case "parent":
+              if (!state.block) {
+                throw new TwigError("Calling the \"parent\" function outside of a block is forbidden");
+              }
+              return textValue(capture(function () { runBlock(state.block.name, state.block.level + 1, state); }));
+            case "attribute":
+              return readAttribute(Object.assign({}, expression, {
+                target: expression.args[0].value, key: expression.args[1].value, args: null, nullSafe: false
+              }), state);
+            case "constant":
+              var constant = expression.args[0] && plain(evaluate(expression.args[0].value, state));
+              if (expression.args.length === 1 && has(JSON_FLAGS, constant)) {
+                return JSON_FLAGS[constant];
+              }
+              break;
+            default:
+          }
+          return readExternal(expression, "function", name);
+        }
+
+        template.legacy.forEach(function (item) { notice("legacy", item.message, item.line); });
+        try {
+          runTemplate(template, new Map(variables), {}, runtime.escape);
+        } catch (error) {
+          if (!(error instanceof TwigError)) {
+            if (!(error instanceof RangeError)) {
+              throw error;
+            }
+            error = new TwigError("Templates or macros are nested too deeply");
+          }
+          error.line = error.line || line;
+          error.template = error.template || current.name;
+          throw error;
+        }
+
+        return {
+          segments: output,
+          text: output.map(function (segment) { return segment.text; }).join(""),
+          trace: trace,
+          notices: Array.from(notices.values()),
+          missing: Array.from(missing.values())
+        };
+      }
+
+      /* ---------- Analysis: which values does a template need? ---------- */
+
+      // Filters whose result still identifies the same input value.
+      var SAME_VALUE = { "lower": 1, "upper": 1, "trim": 1, "title": 1, "capitalize": 1, "default": 1, "raw": 1, "escape": 1, "e": 1, "striptags": 1 };
+      var SAME_LIST = { "sort": 1, "filter": 1, "reverse": 1, "slice": 1, "shuffle": 1 };
+      var LIST_FILTERS = { "join": 1, "keys": 1, "merge": 1, "batch": 1, "column": 1, "map": 1, "reduce": 1, "find": 1, "sort": 1, "filter": 1, "shuffle": 1 };
+      var NUMBER_FILTERS = { "abs": 1, "round": 1, "number_format": 1 };
+      var EITHER_FILTERS = { "length": 1, "first": 1, "last": 1, "slice": 1, "reverse": 1 };
+
+      /*
+       * Returns a tree of inputs: {path, line, uses: {print, bool, text, number, list, json, size},
+       * options: [literals it is compared with], fallback, fields: Map, item}. A path step of "[]"
+       * means "each item"; a first step starting with "()" is a function or test the app provides.
+       */
+      function analyze(template, templates) {
+        var root = input([], 1);
+        var conditions = [];
+        var includes = new Map();
+        var usesNow = false;
+        var current = template;
+        var visiting = [];
+        templates = templates || {};
+
+        function input(path, line) {
+          return { path: path, line: line, template: current ? current.name : null, uses: {}, options: [], fallback: undefined, fields: new Map(), item: null };
+        }
+
+        function inputAt(path, line) {
+          return path.reduce(function (parent, step, index) {
+            if (step === "[]") {
+              parent.item = parent.item || input(path.slice(0, index + 1), line);
+              return parent.item;
+            }
+            if (!parent.fields.has(step)) {
+              parent.fields.set(step, input(path.slice(0, index + 1), line));
+            }
+            return parent.fields.get(step);
+          }, root);
+        }
+
+        // Scope: name -> {path (what it stands for) or null, maybe (set in only some branches)}.
+        function pathOf(expression, scope) {
+          switch (expression.kind) {
+            case "name":
+              if (/^_(self|context|charset)$/.test(expression.name)) {
+                return null;
+              }
+              var local = scope.names.get(expression.name);
+              if (local && !(local.maybe && root.fields.has(expression.name))) {
+                return local.path;
+              }
+              return scope.closed ? null : [expression.name];
+            case "attribute":
+              if (expression.key.kind !== "constant") {
+                return null;
+              }
+              if (expression.target.kind === "name" && expression.target.name === "_context") {
+                return scope.closed ? null : [String(expression.key.value)];
+              }
+              var parent = pathOf(expression.target, scope);
+              return parent && parent.concat(typeof expression.key.value === "number" ? "[]" : String(expression.key.value));
+            case "filter":
+              if (SAME_VALUE[expression.name] || SAME_LIST[expression.name]) {
+                return pathOf(expression.target, scope);
+              }
+              if (expression.name === "first" || expression.name === "last") {
+                var list = pathOf(expression.target, scope);
+                return list && list.concat("[]");
+              }
+              return null;
+            case "binary":
+              return expression.op === "??" || expression.op === "?:" ? pathOf(expression.left, scope) : null;
+            case "call":
+              return isExternalCall(expression, scope) ? [externalKey(expression, current.source)] : null;
+            default:
+              return null;
+          }
+        }
+
+        function isExternalCall(expression, scope) {
+          if (has(FUNCTIONS, expression.name) || CONTEXT_FUNCTIONS[expression.name] || scope.macros.has(expression.name)) {
+            return false;
+          }
+          var first = expression.args[0] && expression.args[0].value;
+          return !(expression.name === "constant" && first && has(JSON_FLAGS, first.value));
+        }
+
+        function mark(path, use, line) {
+          var target = inputAt(path, line);
+          if (use) {
+            target.uses[use] = (target.uses[use] || 0) + 1;
+          }
+          return target;
+        }
+
+        function addOption(path, value, line) {
+          var target = inputAt(path, line);
+          if (typeof value === "boolean") {
+            mark(path, "bool", line);
+          } else if (value !== null && target.options.indexOf(value) === -1) {
+            target.options.push(value);
+          }
+        }
+
+        function literals(expression) {
+          if (expression.kind === "constant") {
+            return [expression.value];
+          }
+          if (expression.kind === "array" && expression.items.every(function (item) { return !item.spread && item.value.kind === "constant"; })) {
+            return expression.items.map(function (item) { return item.value.value; });
+          }
+          return null;
+        }
+
+        function visitAll(args, scope, use) {
+          (args || []).forEach(function (arg) { visit(arg.value, scope, use); });
+        }
+
+        function visitArrow(arrow, scope, paths) {
+          if (!arrow || arrow.kind !== "arrow") {
+            return arrow && visit(arrow, scope, null);
+          }
+          var inner = copyScope(scope);
+          arrow.params.forEach(function (name, index) { inner.names.set(name, { path: paths[index] || null }); });
+          visit(arrow.body, inner, null);
+        }
+
+        function visit(expression, scope, use) {
+          if (!expression) {
+            return;
+          }
+          var path;
+          switch (expression.kind) {
+            case "name":
+              path = pathOf(expression, scope);
+              if (path) {
+                mark(path, use, expression.line);
+              }
+              break;
+
+            case "attribute":
+              if (expression.target.kind === "name" && (scope.macros.has("." + expression.target.name) || expression.target.name === "_self")) {
+                visitAll(expression.args, scope, null);
+                break;
+              }
+              path = pathOf(expression, scope);
+              if (path) {
+                mark(path, use, expression.line);
+              } else {
+                visit(expression.target, scope, expression.key.kind === "constant" ? null : "json");
+                visit(expression.key, scope, null);
+              }
+              if (expression.target.kind === "call") {
+                visitAll(expression.target.args, scope, null);
+              }
+              visitAll(expression.args, scope, null);
+              break;
+
+            case "interpolated":
+              expression.parts.forEach(function (part) { visit(part, scope, "print"); });
+              break;
+
+            case "array":
+              expression.items.forEach(function (item) {
+                visit(item.key, scope, null);
+                visit(item.value, scope, item.spread ? "list" : null);
+              });
+              break;
+
+            case "conditional":
+              visit(expression.test, scope, "bool");
+              visit(expression.yes, scope, use);
+              visit(expression.no, scope, use);
+              break;
+
+            case "assign":
+              visit(expression.value, scope, null);
+              scope.names.set(expression.name, { path: pathOf(expression.value, scope) });
+              break;
+
+            case "unary":
+              visit(expression.value, scope, expression.op === "not" ? "bool" : "number");
+              break;
+
+            case "arrow":
+              visitArrow(expression, scope, []);
+              break;
+
+            case "binary":
+              visitBinary(expression, scope, use);
+              break;
+
+            case "filter":
+              visitFilter(expression, scope, use);
+              break;
+
+            case "test":
+              visitTest(expression, scope);
+              break;
+
+            case "call":
+              visitCall(expression, scope, use);
+              break;
+
+            default:
+          }
+        }
+
+        function visitBinary(expression, scope, use) {
+          var op = expression.op;
+          var left = expression.left;
+          var right = expression.right;
+          if (op === "and" || op === "or" || op === "xor") {
+            visit(left, scope, "bool");
+            visit(right, scope, "bool");
+          } else if (op === "??" || op === "?:") {
+            visit(left, scope, use);
+            visit(right, scope, use);
+            setFallback(left, right, scope);
+          } else if (/^([=!]==?|<=>|[<>]=?)$/.test(op)) {
+            compareOperands(left, right, scope, !/^[=!]/.test(op));
+            compareOperands(right, left, scope, !/^[=!]/.test(op));
+          } else if (op === "in" || op === "not in") {
+            var choices = literals(right);
+            var needle = literals(left);
+            var leftPath = pathOf(left, scope);
+            var rightPath = pathOf(right, scope);
+            visit(left, scope, null);
+            visit(right, scope, right.kind === "constant" ? null : "list");
+            if (choices && right.kind === "array" && leftPath) {
+              choices.forEach(function (value) { addOption(leftPath, value, left.line); });
+            }
+            if (needle && rightPath) {
+              addOption(rightPath.concat("[]"), needle[0], right.line);
+            }
+          } else if (op === "has some" || op === "has every") {
+            visit(left, scope, "list");
+            visitArrow(right, scope, [itemPath(left, scope)]);
+          } else {
+            var operandUse = op === "~" ? "print" : /^(matches|starts with|ends with)$/.test(op) ? "text" : "number";
+            visit(left, scope, operandUse);
+            visit(right, scope, operandUse);
+          }
+        }
+
+        function itemPath(expression, scope) {
+          var path = pathOf(expression, scope);
+          return path && path.concat("[]");
+        }
+
+        function setFallback(expression, value, scope) {
+          var path = pathOf(expression, scope);
+          if (path && value && value.kind === "constant") {
+            inputAt(path, expression.line).fallback = value.value;
+          }
+        }
+
+        function compareOperands(expression, other, scope, ordered) {
+          var values = other.kind === "constant" ? literals(other) : null;
+          var path = pathOf(expression, scope);
+          visit(expression, scope, values && typeof values[0] === "number" ? "number" : null);
+          if (values && path && !(ordered && typeof values[0] === "number")) {
+            addOption(path, values[0], expression.line);
+          }
+        }
+
+        function visitFilter(expression, scope, use) {
+          var name = expression.name;
+          var target = expression.target;
+          var args = expression.args;
+          var targetUse = use;
+          if (name === "raw" || name === "escape" || name === "e" || name === "default") {
+            targetUse = use;
+          } else if (LIST_FILTERS[name]) {
+            targetUse = "list";
+          } else if (NUMBER_FILTERS[name]) {
+            targetUse = "number";
+          } else if (EITHER_FILTERS[name]) {
+            targetUse = "size";
+          } else if (name === "json_encode") {
+            targetUse = "json";
+          } else if (name === "date" || name === "date_modify") {
+            targetUse = "text";
+            usesNow = true;
+          } else {
+            targetUse = "text";
+          }
+          visit(target, scope, targetUse);
+
+          if (name === "default" && args[0]) {
+            setFallback(target, args[0].value, scope);
+          }
+          if (has({ filter: 1, map: 1, find: 1, sort: 1, reduce: 1 }, name) && args[0]) {
+            var item = itemPath(target, scope);
+            visitArrow(args[0].value, scope, name === "sort" ? [item, item] : name === "reduce" ? [null, item] : [item]);
+            visitAll(args.slice(1), scope, null);
+          } else {
+            visitAll(args, scope, name === "merge" ? "list" : null);
+          }
+          if (name === "column" && args[0] && args[0].value.kind === "constant" && itemPath(target, scope)) {
+            mark(itemPath(target, scope).concat(String(args[0].value.value)), "print", expression.line);
+          }
+        }
+
+        function visitTest(expression, scope) {
+          var name = expression.name;
+          if (!has(TESTS, name)) {
+            mark([externalKey(expression, current.source)], "bool", expression.line);
+            visit(expression.target, scope, null);
+            visitAll(expression.args, scope, null);
+            return;
+          }
+          if (name === "defined" && (expression.target.kind === "call" ||
+              expression.target.kind === "name" && scope.macros.has(expression.target.name))) {
+            return;
+          }
+          visit(expression.target, scope, /^(iterable|sequence|mapping)$/.test(name) ? "list" : /^(even|odd|divisible by)$/.test(name) ? "number" : null);
+          if (name === "same as" && expression.args[0]) {
+            compareOperands(expression.target, expression.args[0].value, scope, false);
+          }
+          visitAll(expression.args, scope, null);
+        }
+
+        function visitCall(expression, scope, use) {
+          var name = expression.name;
+          var args = expression.args;
+          if (isExternalCall(expression, scope)) {
+            mark([externalKey(expression, current.source)], use, expression.line);
+            visitAll(args, scope, null);
+            return;
+          }
+          if (name === "include" || name === "include_only") {
+            var withContext = args.filter(function (arg, index) { return arg.name ? /^with_?context$/i.test(arg.name) : index === 2; })[0];
+            var variables = args.filter(function (arg, index) { return arg.name ? arg.name === "variables" : index === 1; })[0];
+            visitInclude(args[0].value, variables && variables.value, name === "include_only" || withContext && withContext.value.value === false, scope);
+            return;
+          }
+          if (name === "source") {
+            noteTemplate(args[0].value, expression.line);
+          } else if (name === "attribute" && args.length > 1) {
+            visit(Object.assign({}, expression, { kind: "attribute", target: args[0].value, key: args[1].value, args: null }), scope, use);
+            return;
+          } else if (name === "date") {
+            usesNow = true;
+          }
+          visitAll(args, scope, name === "range" ? "number" : name === "cycle" ? "list" : null);
+        }
+
+        function noteTemplate(expression, line) {
+          (literals(expression) || []).forEach(function (name) {
+            if (typeof name === "string" && !includes.has(name)) {
+              includes.set(name, { name: name, line: line, template: current.name });
+            }
+          });
+        }
+
+        function visitInclude(expression, variables, only, scope) {
+          visit(expression, scope, "text");
+          visit(variables, scope, null);
+          noteTemplate(expression, expression.line);
+          var inner = only ? newScope(true) : copyScope(scope);
+          inner.macros = new Set();
+          if (variables && variables.kind === "array") {
+            variables.items.forEach(function (item) {
+              if (item.key && item.key.kind === "constant") {
+                inner.names.set(String(item.key.value), { path: pathOf(item.value, scope) });
+              }
+            });
+          }
+          var name = (literals(expression) || []).filter(function (candidate) { return has(templates, candidate); })[0];
+          if (name !== undefined) {
+            visitTemplate(name, inner);
+          }
+        }
+
+        function visitTemplate(name, scope) {
+          if (visiting.indexOf(name) !== -1) {
+            return;
+          }
+          var parsed;
+          try {
+            parsed = parseTemplate(templates[name], name);
+          } catch (error) {
+            return; // Rendering reports the syntax error.
+          }
+          var saved = current;
+          visiting.push(name);
+          current = parsed;
+          walkTemplate(parsed, scope);
+          current = saved;
+          visiting.pop();
+        }
+
+        function newScope(closed) {
+          return { names: new Map(), macros: new Set(), closed: closed };
+        }
+
+        function copyScope(scope) {
+          return { names: new Map(scope.names), macros: new Set(scope.macros), closed: scope.closed };
+        }
+
+        function walkTemplate(target, scope) {
+          if (target.parent) {
+            visit(target.parent, scope, "text");
+            noteTemplate(target.parent, target.parent.line);
+          }
+          walk(target.body, scope, 0);
+          Object.keys(target.macros).forEach(function (name) {
+            var inner = newScope(true);
+            scope.macros.forEach(function (macro) { inner.macros.add(macro); });
+            target.macros[name].params.forEach(function (param) {
+              visit(param.value, scope, null);
+              inner.names.set(param.name, { path: null });
+            });
+            walk(target.macros[name].body, inner, 0);
+          });
+          if (target.parent) {
+            (literals(target.parent) || []).filter(function (name) { return has(templates, name); }).slice(0, 1).forEach(function (name) {
+              visitTemplate(name, scope);
+            });
+          }
+        }
+
+        function walk(nodes, scope, level) {
+          nodes.forEach(function (item) { walkNode(item, scope, level); });
+        }
+
+        function walkNode(item, scope, level) {
+          var inner;
+          switch (item.kind) {
+            case "print":
+              visit(item.expression, scope, "print");
+              break;
+            case "do":
+              visit(item.expression, scope, null);
+              break;
+            case "if":
+              if (!conditions.some(function (condition) { return condition.id === item.id; })) {
+                conditions.push({
+                  id: item.id,
+                  line: item.line,
+                  template: current.name,
+                  level: level,
+                  hasElse: !item.branches[item.branches.length - 1].test,
+                  branches: item.branches.map(function (branch) { return { label: branch.label, line: branch.line }; })
+                });
+              }
+              var results = item.branches.map(function (branch) {
+                visit(branch.test, scope, "bool");
+                var copy = copyScope(scope);
+                walk(branch.body, copy, level + 1);
+                return copy;
+              });
+              if (item.branches[item.branches.length - 1].test) {
+                results.push(copyScope(scope));
+              }
+              mergeScopes(scope, results);
+              break;
+            case "for":
+              visit(item.sequence, scope, "list");
+              inner = copyScope(scope);
+              inner.names.set("loop", { path: null });
+              if (item.keyName) {
+                inner.names.set(item.keyName, { path: null });
+              }
+              inner.names.set(item.valueName, { path: itemPath(item.sequence, scope) });
+              visit(item.filter, inner, "bool");
+              walk(item.body, inner, level + 1);
+              if (item.otherwise) {
+                walk(item.otherwise, copyScope(scope), level + 1);
+              }
+              break;
+            case "set":
+              if (item.body) {
+                walk(item.body, scope, level);
+                scope.names.set(item.names[0], { path: null });
+                break;
+              }
+              item.values.forEach(function (value) { visit(value, scope, null); });
+              item.values.map(function (value) { return pathOf(value, scope); }).forEach(function (path, index) {
+                scope.names.set(item.names[index], { path: path });
+              });
+              break;
+            case "with":
+              visit(item.variables, scope, null);
+              inner = item.only ? newScope(true) : copyScope(scope);
+              inner.macros = scope.macros;
+              if (item.variables && item.variables.kind === "array") {
+                item.variables.items.forEach(function (entry) {
+                  if (entry.key && entry.key.kind === "constant") {
+                    inner.names.set(String(entry.key.value), { path: pathOf(entry.value, scope) });
+                  }
+                });
+              }
+              walk(item.body, inner, level);
+              break;
+            case "block":
+              walk(current.blocks[item.name].body, copyScope(scope), level);
+              break;
+            case "import":
+              noteTemplate(item.from, item.line);
+              scope.macros.add("." + item.alias);
+              break;
+            case "from":
+              noteTemplate(item.from, item.line);
+              item.names.forEach(function (name) { scope.macros.add(name.alias); });
+              break;
+            case "include":
+              visitInclude(item.template, item.variables, item.only, scope);
+              break;
+            case "embed":
+              visitInclude(item.template, item.variables, item.only, scope);
+              inner = item.only ? newScope(true) : copyScope(scope);
+              var outer = current;
+              current = item.child;
+              walk(item.child.body, inner, level);
+              current = outer;
+              break;
+            case "use":
+              noteTemplate(item.template, item.line);
+              break;
+            case "apply":
+              walk(item.body, scope, level);
+              visit(item.chain, scope, null);
+              break;
+            case "autoescape":
+            case "group":
+              walk(item.body, scope, level);
+              break;
+            default:
+          }
+        }
+
+        function mergeScopes(scope, results) {
+          var names = new Set();
+          results.forEach(function (result) { result.names.forEach(function (_, name) { names.add(name); }); });
+          names.forEach(function (name) {
+            var found = results.map(function (result) { return result.names.get(name); });
+            var unchanged = found.every(function (entry) { return entry === scope.names.get(name); });
+            if (!unchanged) {
+              var paths = found.map(function (entry) { return entry && entry.path; });
+              scope.names.set(name, {
+                path: paths.every(function (path) { return JSON.stringify(path) === JSON.stringify(paths[0]); }) ? paths[0] : null,
+                maybe: found.some(function (entry) { return !entry || entry.maybe; })
+              });
+            }
+          });
+          results.forEach(function (result) { result.macros.forEach(function (macro) { scope.macros.add(macro); }); });
+        }
+
+        walkTemplate(template, newScope(false));
+        return { inputs: root, conditions: conditions, includes: Array.from(includes.values()), usesNow: usesNow };
+      }
+
+      return { parse: parseTemplate, render: render, analyze: analyze, TwigError: TwigError };
+    }());
+  </script>
 
   <script>
     (function () {
@@ -714,6 +4407,15 @@
           var top = current();
           var ifNode = null;
 
+          // A for loop can have an else, which runs when there is nothing to loop over.
+          if (top.kind === "for" && token.tagName === "else") {
+            stack.push(addChild(top, createNode("branch", "else", token.line, {
+              tagName: token.tagName,
+              expression: token.expression
+            })));
+            return;
+          }
+
           if (top.kind === "branch" && stack[stack.length - 2] && stack[stack.length - 2].kind === "if") {
             top.endLine = Math.max(top.startLine, token.line - 1);
             stack.pop();
@@ -776,6 +4478,12 @@
 
           var expectedOpener = blockClosers[token.tagName];
           var top = current();
+
+          if (expectedOpener === "for" && top.kind === "branch" && stack[stack.length - 2].kind === "for") {
+            top.endLine = Math.max(top.startLine, token.line - 1);
+            stack.pop();
+            top = current();
+          }
 
           if (top.kind !== expectedOpener) {
             addWarning(token.line, "Unexpected " + token.tagName + " without an open " + expectedOpener);
@@ -1064,6 +4772,10 @@
         renderTree(result);
         renderSource(result);
         renderWarnings(result.warnings);
+
+        if (mode === "resolve") {
+          refreshResolver();
+        }
       }
 
       visualizeBtn.addEventListener("click", visualize);
@@ -1096,6 +4808,834 @@
         if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
           event.preventDefault();
           visualize();
+        }
+      });
+
+      /* ---------- Resolver ---------- */
+
+      var structureView = document.getElementById("structureView");
+      var resolveView = document.getElementById("resolveView");
+      var structureTab = document.getElementById("structureTab");
+      var resolveTab = document.getElementById("resolveTab");
+      var controlsEl = document.getElementById("controls");
+      var outputEl = document.getElementById("output");
+      var noticesEl = document.getElementById("notices");
+      var scopeSelect = document.getElementById("scopeSelect");
+      var highlightToggle = document.getElementById("highlightToggle");
+      var copyBtn = document.getElementById("copyBtn");
+      var valuesMetaEl = document.getElementById("valuesMeta");
+      var outputMetaEl = document.getElementById("outputMeta");
+
+      var mode = "structure";
+      var refreshTimer = null;
+      var controlsTimer = null;
+
+      var resolver = {
+        context: {},    // Values by path. Functions and tests are keyed "()" + their source text.
+        types: {},      // Control types the user picked, by path key.
+        drafts: {},     // JSON that doesn't parse yet, by path key.
+        templates: {},  // Sources of included templates, by name.
+        forced: {},     // Branch picked by hand, by condition id.
+        settings: { escape: "", strict: false, now: "" },
+        closed: { json: true },
+        scope: "",
+        lineOffset: 0,
+        template: null,
+        analysis: null,
+        inputs: [],
+        error: null,
+        text: ""
+      };
+
+      var typeLabels = { choice: "Choice", text: "Text", number: "Number", bool: "True / false", list: "List", json: "JSON", "null": "Null" };
+
+      // Finds YAML literal blocks ("key: |") that contain Twig, without their indentation.
+      function findTwigFields(source) {
+        var lines = source.split("\n");
+        var parents = [];
+        var fields = [];
+
+        for (var i = 0; i < lines.length; i += 1) {
+          var match = /^( *(?:- +)*)(?:("[^"]*"|'[^']*'|[^\s#{}\[\],&*!|>%@`"'][^#]*?) *:(?=\s|$))? *(.*)$/.exec(lines[i]);
+          if (!match || (!match[2] && !match[1].trim())) {
+            continue;
+          }
+
+          var column = match[2] ? match[1].length : match[1].lastIndexOf("-");
+          while (parents.length && parents[parents.length - 1].column >= column) {
+            parents.pop();
+          }
+          if (match[2]) {
+            parents.push({ column: column, key: match[2].replace(/^["']|["']$/g, "") });
+          }
+
+          var header = /^(?:[&!]\S+ +)*\|([+-]?)([1-9]?)([+-]?) *(?:#.*)?$/.exec(match[3]);
+          if (!header) {
+            continue;
+          }
+
+          var indent = header[2] ? column + Number(header[2]) : 0;
+          var body = [];
+          var next = i + 1;
+          for (; next < lines.length; next += 1) {
+            var spaces = lines[next].match(/^ */)[0].length;
+            if (lines[next].trim()) {
+              indent = indent || spaces;
+              if (spaces < indent || indent <= column) {
+                break;
+              }
+            }
+            body.push(lines[next].slice(indent));
+          }
+
+          var text = body.join("\n");
+          var chomp = header[1] || header[3];
+          if (chomp !== "+") {
+            text = text.replace(/\n*$/, "") + (chomp === "-" ? "" : "\n");
+          }
+          if (/\{[{%#]/.test(text)) {
+            fields.push({
+              label: (parents.map(function (parent) { return parent.key; }).join(" › ") || "item") + " (line " + (i + 1) + ")",
+              text: text,
+              offset: i + 1
+            });
+          }
+          i = next - 1;
+        }
+
+        return fields;
+      }
+
+      function pathKey(path) {
+        return JSON.stringify(path);
+      }
+
+      function pathLabel(path) {
+        return path.join(".").replace(/^\(\)/, "").replace(/\.\[\]/g, "[]");
+      }
+
+      function getValue(path) {
+        return path.reduce(function (value, step) {
+          return value && typeof value === "object" && Object.prototype.hasOwnProperty.call(value, step) ? value[step] : undefined;
+        }, resolver.context);
+      }
+
+      // Setting undefined removes the value and any parent left empty.
+      function setValue(path, value) {
+        (function assign(target, index) {
+          var step = path[index];
+          if (index === path.length - 1) {
+            if (value === undefined) {
+              delete target[step];
+            } else {
+              target[step] = value;
+            }
+            return;
+          }
+          if (!target[step] || typeof target[step] !== "object") {
+            if (value === undefined) {
+              return;
+            }
+            target[step] = {};
+          }
+          assign(target[step], index + 1);
+          if (value === undefined && !Object.keys(target[step]).length) {
+            delete target[step];
+          }
+        }(resolver.context, 0));
+      }
+
+      function collectInputs(node, found) {
+        var isValue = node.item || node.uses.list || node.uses.json || !node.fields.size;
+        if (node.path.length && isValue) {
+          found.push(node);
+        } else {
+          node.fields.forEach(function (child) { collectInputs(child, found); });
+        }
+        return found;
+      }
+
+      function inferType(node) {
+        var uses = node.uses;
+        var isText = uses.print || uses.text;
+        var hasStructure = node.fields.size || uses.json || (node.item && (node.item.fields.size || node.item.item));
+
+        if (hasStructure) {
+          return "json";
+        }
+        if ((node.item || uses.list || uses.size) && !isText) {
+          return "list";
+        }
+        if (node.options.length) {
+          return node.options.every(function (option) { return typeof option === "number"; }) ? "number" : "choice";
+        }
+        if (uses.number || typeof node.fallback === "number") {
+          return "number";
+        }
+        return (uses.bool && !isText) || typeof node.fallback === "boolean" ? "bool" : "text";
+      }
+
+      function typeOf(node) {
+        var chosen = resolver.types[pathKey(node.path)];
+        if (chosen) {
+          return chosen;
+        }
+
+        var inferred = inferType(node);
+        var value = getValue(node.path);
+        if (value === undefined) {
+          return inferred;
+        }
+        if (value === null) {
+          return "null";
+        }
+        if (Array.isArray(value)) {
+          return inferred !== "json" && value.every(function (item) { return typeof item !== "object"; }) ? "list" : "json";
+        }
+        if (typeof value === "object") {
+          return "json";
+        }
+        if (inferred === "choice" && node.options.indexOf(value) !== -1) {
+          return "choice";
+        }
+        return { "boolean": "bool", "number": "number" }[typeof value] || "text";
+      }
+
+      function convertValue(value, type, node) {
+        if (type === "null") {
+          return null;
+        }
+        if (value === undefined || value === null || type === "json") {
+          return value === null ? undefined : value;
+        }
+        switch (type) {
+          case "number": return Number(value) || 0;
+          case "bool": return Boolean(value) && value !== "false";
+          case "list": return Array.isArray(value) ? value.filter(function (item) { return typeof item !== "object"; }) : [String(value)];
+          case "choice": return node.options.indexOf(value) === -1 ? undefined : value;
+          default: return typeof value === "object" ? JSON.stringify(value) : String(value);
+        }
+      }
+
+      function sampleFor(node) {
+        var label = pathLabel(node.path).replace(/\[\]/g, "");
+        function sampleObject() {
+          var result = {};
+          node.fields.forEach(function (child, key) { result[key] = sampleFor(child); });
+          return result;
+        }
+
+        switch (inferType(node)) {
+          case "bool": return true;
+          case "choice": return node.options[0];
+          case "number": return node.options.length ? node.options[0] : typeof node.fallback === "number" ? node.fallback : 1;
+          case "list":
+            return node.item && node.item.options.length ? node.item.options.slice() : ["[" + label + " 1]", "[" + label + " 2]"];
+          case "json":
+            if (node.item) {
+              var item = sampleFor(node.item);
+              return [item, item];
+            }
+            return node.fields.size ? sampleObject() : { key: "value" };
+          default:
+            return "[" + label + "]";
+        }
+      }
+
+      /* Controls */
+
+      function attributes(values) {
+        return Object.keys(values).filter(function (name) {
+          return values[name] !== false && values[name] !== undefined;
+        }).map(function (name) {
+          return " " + name + (values[name] === true ? "" : "=\"" + escapeHtml(values[name]) + "\"");
+        }).join("");
+      }
+
+      function optionHtml(value, label, selected) {
+        return "<option" + attributes({ value: value, selected: selected }) + ">" + escapeHtml(label) + "</option>";
+      }
+
+      function lineLinkHtml(line, templateName) {
+        if (templateName) {
+          return "<span class=\"node-lines\">" + escapeHtml(templateName) + ":" + line + "</span>";
+        }
+        var documentLine = line + resolver.lineOffset;
+        return "<button class=\"line-link\" type=\"button\" data-jump=\"" + documentLine + "\" title=\"Show in source\">line " + documentLine + "</button>";
+      }
+
+      function controlHtml(node, type, name) {
+        var value = getValue(node.path);
+        var key = pathKey(node.path);
+        var base = { "aria-label": name, "data-key": key, "data-focus": "value" + key };
+
+        if (type === "null") {
+          return "<span class=\"group-note\">Always null</span>";
+        }
+
+        if (type === "bool") {
+          return "<div class=\"segmented\" role=\"group\" aria-label=\"" + escapeHtml(name) + "\">" +
+            [["unset", "Not set", value === undefined], ["true", "True", value === true], ["false", "False", value === false]].map(function (choice) {
+              return "<button type=\"button\"" + attributes({
+                "data-bool": choice[0], "data-key": key, "data-focus": choice[0] + key, "aria-pressed": String(choice[2])
+              }) + ">" + choice[1] + "</button>";
+            }).join("") + "</div>";
+        }
+
+        if (type === "choice") {
+          return "<select" + attributes(Object.assign({ "data-control": "choice" }, base)) + ">" +
+            optionHtml("", "Not set", value === undefined) +
+            node.options.map(function (option, index) { return optionHtml(index, option === "" ? "(empty text)" : option, value === option); }).join("") +
+            optionHtml("other", "Other…", false) + "</select>";
+        }
+
+        if (type === "number") {
+          return "<input" + attributes(Object.assign({
+            type: "number", step: "any", "data-control": "number", value: value === undefined ? "" : value,
+            placeholder: node.options.length ? "Not set (compared with " + node.options.join(", ") + ")" : placeholderFor(node)
+          }, base)) + ">";
+        }
+
+        if (type === "list") {
+          var items = Array.isArray(value) ? value : [];
+          var known = node.item ? node.item.options : [];
+          return (known.length ? "<div class=\"list-options\">" + known.map(function (option, index) {
+            return "<label class=\"check\"><input" + attributes({
+              type: "checkbox", "data-list-option": index, "data-key": key, "data-focus": "option" + index + key, checked: items.indexOf(option) !== -1
+            }) + "> " + escapeHtml(option) + "</label>";
+          }).join("") + "</div>" : "") +
+            "<textarea" + attributes(Object.assign({ rows: 2, "data-control": "list", placeholder: "One item per line" }, base)) + ">\n" +
+            escapeHtml(items.join("\n")) + "</textarea>";
+        }
+
+        if (type === "json") {
+          var draft = resolver.drafts[key];
+          var text = draft !== undefined ? draft : value === undefined ? "" : JSON.stringify(value, null, 2);
+          return "<textarea" + attributes(Object.assign({
+            rows: 3, "class": "mono" + (draft === undefined ? "" : " invalid"), spellcheck: "false", "data-control": "json",
+            placeholder: "Example: " + JSON.stringify(sampleFor(node))
+          }, base)) + ">\n" + escapeHtml(text) + "</textarea><div class=\"field-error\"" + (draft === undefined ? " hidden" : "") + ">This isn't valid JSON yet, so it isn't used.</div>";
+        }
+
+        return "<textarea" + attributes(Object.assign({ rows: 1, "data-control": "text", placeholder: placeholderFor(node) }, base)) + ">\n" +
+          escapeHtml(value === undefined ? "" : value) + "</textarea>";
+      }
+
+      function placeholderFor(node) {
+        return node.fallback === undefined || node.fallback === null ? "Not set" : "Not set (falls back to " + JSON.stringify(node.fallback) + ")";
+      }
+
+      function valueRowHtml(node) {
+        var type = typeOf(node);
+        var key = pathKey(node.path);
+        var name = pathLabel(node.path);
+        var types = Object.keys(typeLabels).filter(function (candidate) { return candidate !== "choice" || node.options.length; });
+        return [
+          "<div class=\"value-row" + (getValue(node.path) === undefined ? "" : " is-set") + "\">",
+          "<div class=\"value-head\">",
+          "<span class=\"value-name\">" + escapeHtml(name) + "</span>",
+          lineLinkHtml(node.line, node.template),
+          "<select" + attributes({ "class": "type-select", "data-type": true, "data-key": key, "data-focus": "type" + key, "aria-label": "Type of " + name }) + ">",
+          types.map(function (candidate) { return optionHtml(candidate, typeLabels[candidate], candidate === type); }).join(""),
+          "</select>",
+          "<button class=\"unset-btn\" type=\"button\"" + attributes({ "data-unset": true, "data-key": key, "aria-label": "Unset " + name }) + ">Unset</button>",
+          "</div>",
+          controlHtml(node, type, name),
+          "</div>"
+        ].join("");
+      }
+
+      function groupHtml(id, title, body, collapsible) {
+        if (!body) {
+          return "";
+        }
+        return collapsible
+          ? "<details class=\"control-group\" data-group=\"" + id + "\"" + (resolver.closed[id] ? "" : " open") + "><summary>" + title + "</summary>" + body + "</details>"
+          : "<section class=\"control-group\"><h3>" + title + "</h3>" + body + "</section>";
+      }
+
+      function noteHtml(text) {
+        return "<p class=\"group-note\">" + text + "</p>";
+      }
+
+      function conditionHtml(condition) {
+        var forced = resolver.forced[condition.id];
+        var options = condition.branches.map(function (branch, index) {
+          return optionHtml(index, "Force: " + branchName(condition, index), forced === index);
+        });
+        if (!condition.hasElse) {
+          options.push(optionHtml(-1, "Force: none", forced === -1));
+        }
+        return [
+          "<div class=\"condition-row" + (forced === undefined ? "" : " forced") + "\" style=\"padding-left:" + Math.min(condition.level, 6) * 12 + "px\">",
+          "<span class=\"condition-text\">" + lineLinkHtml(condition.line, condition.template) + " if " + escapeHtml(condition.branches[0].label) + "</span>",
+          "<span class=\"condition-choice\">",
+          "<select" + attributes({ "data-condition": condition.id, "data-focus": "condition" + condition.id, "aria-label": "Branch for if " + condition.branches[0].label }) + ">",
+          optionHtml("", "Follow the values", forced === undefined),
+          options.join(""),
+          "</select>",
+          "<span class=\"condition-result\" data-result=\"" + escapeHtml(condition.id) + "\"></span>",
+          "</span></div>"
+        ].join("");
+      }
+
+      function branchName(condition, index) {
+        if (index < 0) {
+          return "none";
+        }
+        return index === 0 ? "then" : index === condition.branches.length - 1 && condition.hasElse ? "else" : "else if " + condition.branches[index].label;
+      }
+
+      function settingsHtml() {
+        var settings = resolver.settings;
+        return [
+          "<label class=\"setting\"><span>Autoescape</span><select data-setting=\"escape\" data-focus=\"escape\">",
+          optionHtml("", "Off (plain text)", !settings.escape),
+          optionHtml("html", "HTML (Twig's default)", settings.escape === "html"),
+          "</select></label>",
+          "<label class=\"setting\"><span>Missing variables</span><select data-setting=\"strict\" data-focus=\"strict\">",
+          optionHtml("", "Treat as empty (Twig's default)", !settings.strict),
+          optionHtml("strict", "Fail (strict_variables)", settings.strict),
+          "</select></label>",
+          resolver.analysis.usesNow
+            ? "<label class=\"setting\"><span>Current time (UTC)</span><input" + attributes({ type: "datetime-local", "data-setting": "now", "data-focus": "now", value: settings.now }) + "></label>"
+            : ""
+        ].join("");
+      }
+
+      function valuesJson() {
+        var visible = {};
+        Object.keys(resolver.context).forEach(function (key) {
+          if (key.indexOf("()") !== 0) {
+            visible[key] = resolver.context[key];
+          }
+        });
+        return JSON.stringify(visible, null, 2);
+      }
+
+      function renderControls() {
+        if (!resolver.analysis) {
+          controlsEl.innerHTML = "<div class=\"empty\">" + (resolver.error ? "Fix the template error to see its values." : "Paste a template to see the values it uses.") + "</div>";
+          return;
+        }
+
+        var active = controlsEl.contains(document.activeElement) ? document.activeElement : null;
+        var isExternal = function (node) { return node.path[0].indexOf("()") === 0; };
+        var variables = resolver.inputs.filter(function (node) { return !isExternal(node); });
+        var externals = resolver.inputs.filter(isExternal);
+
+        controlsEl.innerHTML = [
+          groupHtml("variables", "Variables", variables.map(valueRowHtml).join("") || noteHtml("This template doesn't use any variables.")),
+          groupHtml("functions", "Functions from your app", externals.length
+            ? noteHtml("These aren't built into Twig. Set what each one returns.") + externals.map(valueRowHtml).join("") : ""),
+          groupHtml("templates", "Included templates", resolver.analysis.includes.map(function (include) {
+            var name = include.name;
+            return "<div class=\"value-row" + (resolver.templates[name] === undefined ? "" : " is-set") + "\"><div class=\"value-head\"><span class=\"value-name\">" +
+              escapeHtml(name) + "</span>" + lineLinkHtml(include.line, include.template) + "</div><textarea" +
+              attributes({ rows: 2, "class": "mono", spellcheck: "false", "data-template": name, "data-focus": "template" + name, "aria-label": "Source of " + name, placeholder: "Paste the source of " + name }) +
+              ">\n" + escapeHtml(resolver.templates[name] || "") + "</textarea></div>";
+          }).join("")),
+          groupHtml("conditions", "Conditions", resolver.analysis.conditions.map(conditionHtml).join(""), true),
+          groupHtml("settings", "Twig settings", settingsHtml(), true),
+          groupHtml("json", "Variables as JSON", noteHtml("Edit or paste the variables your app passes to the template.") +
+            "<textarea id=\"jsonValues\" class=\"mono\" rows=\"4\" spellcheck=\"false\" data-focus=\"json\" aria-label=\"Variables as JSON\">\n" + escapeHtml(valuesJson()) +
+            "</textarea><div id=\"jsonError\" class=\"field-error\" hidden>This isn't a valid JSON object yet, so it isn't used.</div>", true)
+        ].join("");
+
+        if (active) {
+          var target = Array.from(controlsEl.querySelectorAll("[data-focus]")).filter(function (element) {
+            return element.getAttribute("data-focus") === active.getAttribute("data-focus");
+          })[0];
+          if (target) {
+            target.focus({ preventScroll: true });
+            if (active.tagName === "TEXTAREA" && target.tagName === "TEXTAREA") {
+              target.value = active.value;
+              target.setSelectionRange(active.selectionStart, active.selectionEnd);
+              target.scrollTop = active.scrollTop;
+            }
+          }
+        }
+      }
+
+      /* Output */
+
+      function renderOutput() {
+        var result = null;
+        var failure = resolver.error;
+
+        if (resolver.template) {
+          try {
+            result = TwigEngine.render(resolver.template, {
+              context: resolver.context,
+              templates: resolver.templates,
+              forced: resolver.forced,
+              escape: resolver.settings.escape || false,
+              strict: resolver.settings.strict,
+              now: resolver.settings.now ? Date.parse(resolver.settings.now + "Z") : null
+            });
+          } catch (error) {
+            if (!(error instanceof TwigEngine.TwigError)) {
+              throw error;
+            }
+            failure = error;
+          }
+        }
+
+        resolver.text = result ? result.text : "";
+        copyBtn.disabled = !result;
+        updateConditions(result ? result.trace : {});
+        updateValuesMeta();
+
+        if (failure) {
+          outputMetaEl.textContent = "";
+          outputEl.innerHTML = "<span class=\"failure\">Twig can't render this: " + escapeHtml(failure.message) + " " +
+            (failure.line ? lineLinkHtml(failure.line, failure.template) : "") + "</span>";
+          noticesEl.innerHTML = "";
+          return;
+        }
+
+        if (!result) {
+          outputMetaEl.textContent = "";
+          outputEl.innerHTML = "<span class=\"empty\">No content</span>";
+          noticesEl.innerHTML = "";
+          return;
+        }
+
+        outputMetaEl.textContent = result.text.length.toLocaleString() + " characters";
+        outputEl.innerHTML = highlightToggle.checked ? result.segments.map(segmentHtml).join("") : escapeHtml(result.text);
+        noticesEl.innerHTML = noticesHtml(result);
+      }
+
+      function segmentHtml(segment) {
+        if (segment.type === "text") {
+          return escapeHtml(segment.text);
+        }
+        var origin = segment.label + " · " + (segment.template ? segment.template + ":" + segment.line : "line " + (segment.line + resolver.lineOffset));
+        return segment.type === "unset"
+          ? "<span class=\"unset\"" + attributes({ "data-label": segment.label, title: origin + " · not set, so production prints nothing" }) + "></span>"
+          : "<mark" + attributes({ title: origin }) + ">" + escapeHtml(segment.text) + "</mark>";
+      }
+
+      function noticesHtml(result) {
+        var code = function (text) { return "<code>" + escapeHtml(text) + "</code>"; };
+        var messages = {
+          filter: function (name) { return "The filter " + code(name) + " isn't built into Twig. Its input is shown unchanged."; },
+          tag: function (name) { return "The tag " + code(name) + " isn't built into Twig. It was skipped."; },
+          template: function (name) { return "The template " + code(name) + " is missing. Paste its source under Included templates."; },
+          array: function (name) { return code(name) + " is a list or mapping, so Twig prints it as \"Array\"."; },
+          legacy: function (message) { return escapeHtml(message) + "."; }
+        };
+        var rows = result.notices.filter(function (notice) { return messages[notice.type]; }).map(function (notice) {
+          return "<div class=\"important\">" + messages[notice.type](notice.message) + " " + lineLinkHtml(notice.line, notice.template) + "</div>";
+        });
+
+        var forcedCount = resolver.analysis.conditions.filter(function (condition) { return resolver.forced[condition.id] !== undefined; }).length;
+        if (forcedCount) {
+          rows.unshift("<div class=\"important\">" + forcedCount + (forcedCount === 1 ? " condition is" : " conditions are") + " forced, so this may not match what your values produce.</div>");
+        }
+        if (result.missing.length) {
+          rows.push("<div>Not set, so treated as empty: " + result.missing.map(function (item) { return code(item.label); }).join(", ") + "</div>");
+        }
+        if (!resolver.scope && scopeSelect.options.length > 1) {
+          rows.push("<div>Twig keeps the indentation in front of its tags. If your app reads the YAML first and renders each field, pick the field above instead of the whole document.</div>");
+        }
+        return rows.join("");
+      }
+
+      function updateConditions(trace) {
+        if (!resolver.analysis) {
+          return;
+        }
+        controlsEl.querySelectorAll("[data-result]").forEach(function (element) {
+          var id = element.getAttribute("data-result");
+          var condition = resolver.analysis.conditions.filter(function (item) { return item.id === id; })[0];
+          var counts = trace[id] || {};
+          var taken = Object.keys(counts).map(Number).sort(function (a, b) { return a - b; });
+          var text = taken.map(function (index) {
+            return branchName(condition, index) + (taken.length > 1 || counts[index] > 1 ? " ×" + counts[index] : "");
+          }).join(", ");
+          element.textContent = text ? "→ " + text : "not reached";
+          element.title = element.textContent;
+          element.classList.toggle("idle", !text);
+        });
+      }
+
+      function updateValuesMeta() {
+        var set = resolver.inputs.filter(function (node) { return getValue(node.path) !== undefined; }).length;
+        valuesMetaEl.textContent = resolver.inputs.length ? set + " of " + resolver.inputs.length + " set" : "";
+      }
+
+      function refreshResolver() {
+        var source = normalizeInput(input.value);
+        var fields = findTwigFields(source);
+        var field = fields.filter(function (candidate) { return candidate.label === resolver.scope; })[0];
+
+        resolver.scope = field ? field.label : "";
+        resolver.lineOffset = field ? field.offset : 0;
+        resolver.template = null;
+        resolver.analysis = null;
+        resolver.inputs = [];
+        resolver.error = null;
+        scopeSelect.innerHTML = optionHtml("", "Whole document", !field) + fields.map(function (candidate) {
+          return optionHtml(candidate.label, "Field: " + candidate.label, candidate === field);
+        }).join("");
+
+        if (source.trim()) {
+          try {
+            resolver.template = TwigEngine.parse(field ? field.text : source);
+            analyzeTemplate();
+          } catch (error) {
+            if (!(error instanceof TwigEngine.TwigError)) {
+              throw error;
+            }
+            resolver.error = error;
+          }
+        }
+
+        renderControls();
+        renderOutput();
+      }
+
+      function analyzeTemplate() {
+        resolver.analysis = TwigEngine.analyze(resolver.template, resolver.templates);
+        resolver.inputs = collectInputs(resolver.analysis.inputs, []);
+      }
+
+      function updateResolver() {
+        renderControls();
+        renderOutput();
+      }
+
+      // Waits for a pause in typing, and never replaces a control while it's being clicked.
+      function scheduleControls() {
+        clearTimeout(controlsTimer);
+        controlsTimer = setTimeout(function () {
+          if (controlsEl.matches(":active")) {
+            scheduleControls();
+          } else if (resolver.template) {
+            analyzeTemplate();
+            updateResolver();
+          }
+        }, 400);
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        structureView.hidden = mode !== "structure";
+        resolveView.hidden = mode !== "resolve";
+        structureTab.setAttribute("aria-pressed", String(mode === "structure"));
+        resolveTab.setAttribute("aria-pressed", String(mode === "resolve"));
+        visualizeBtn.textContent = mode === "resolve" ? "Resolve" : "Visualize";
+        visualize();
+      }
+
+      function inputFor(element) {
+        var key = element.getAttribute("data-key");
+        return resolver.inputs.filter(function (node) { return pathKey(node.path) === key; })[0];
+      }
+
+      // Typing updates the output only, so the field keeps its cursor.
+      function readControl(element) {
+        var node = inputFor(element);
+        var key = pathKey(node.path);
+        var text = element.value;
+        var value = text;
+
+        switch (element.getAttribute("data-control")) {
+          case "number":
+            value = text === "" ? undefined : Number(text);
+            break;
+          case "list":
+            value = text === "" ? undefined : text.replace(/\n$/, "").split("\n");
+            break;
+          case "json":
+            delete resolver.drafts[key];
+            value = undefined;
+            if (text.trim()) {
+              try {
+                value = JSON.parse(text);
+              } catch (error) {
+                resolver.drafts[key] = text;
+              }
+            }
+            element.classList.toggle("invalid", key in resolver.drafts);
+            element.nextElementSibling.hidden = !(key in resolver.drafts);
+            break;
+          default:
+        }
+
+        resolver.types[key] = typeOf(node);
+        setValue(node.path, value);
+        element.closest(".value-row").classList.toggle("is-set", value !== undefined);
+        refreshJsonValues();
+        renderOutput();
+      }
+
+      function refreshJsonValues() {
+        document.getElementById("jsonValues").value = valuesJson();
+        document.getElementById("jsonError").hidden = true;
+      }
+
+      function readJsonValues(element) {
+        var parsed = null;
+        try {
+          parsed = JSON.parse(element.value.trim() || "{}");
+        } catch (error) {
+          parsed = null;
+        }
+        var isValid = Boolean(parsed) && typeof parsed === "object" && !Array.isArray(parsed);
+        document.getElementById("jsonError").hidden = isValid;
+        if (!isValid) {
+          clearTimeout(controlsTimer);
+          return;
+        }
+        Object.keys(resolver.context).forEach(function (key) {
+          if (key.indexOf("()") === 0) {
+            parsed[key] = resolver.context[key];
+          }
+        });
+        resolver.context = parsed;
+        resolver.types = {};
+        resolver.drafts = {};
+        renderOutput();
+        scheduleControls();
+      }
+
+      controlsEl.addEventListener("input", function (event) {
+        var element = event.target;
+        if (element.id === "jsonValues") {
+          readJsonValues(element);
+        } else if (element.matches("textarea[data-control], input[data-control]")) {
+          readControl(element);
+        } else if (element.hasAttribute("data-template")) {
+          var name = element.getAttribute("data-template");
+          if (element.value) {
+            resolver.templates[name] = element.value.replace(/\r\n?/g, "\n");
+          } else {
+            delete resolver.templates[name];
+          }
+          renderOutput();
+          scheduleControls();
+        }
+      });
+
+      controlsEl.addEventListener("change", function (event) {
+        var element = event.target;
+        var node = element.hasAttribute("data-key") ? inputFor(element) : null;
+        var key = node && pathKey(node.path);
+
+        if (element.hasAttribute("data-type")) {
+          var converted = convertValue(getValue(node.path), element.value, node);
+          resolver.types[key] = element.value;
+          delete resolver.drafts[key];
+          setValue(node.path, converted);
+        } else if (element.getAttribute("data-control") === "choice") {
+          if (element.value === "other") {
+            resolver.types[key] = "text";
+            setValue(node.path, "");
+          } else {
+            setValue(node.path, element.value === "" ? undefined : node.options[Number(element.value)]);
+          }
+        } else if (element.hasAttribute("data-list-option")) {
+          var option = node.item.options[Number(element.getAttribute("data-list-option"))];
+          var items = (Array.isArray(getValue(node.path)) ? getValue(node.path) : []).filter(function (item) { return item !== option; });
+          if (element.checked) {
+            items.push(option);
+          }
+          setValue(node.path, items.length ? items : undefined);
+        } else if (element.hasAttribute("data-condition")) {
+          var id = element.getAttribute("data-condition");
+          if (element.value === "") {
+            delete resolver.forced[id];
+          } else {
+            resolver.forced[id] = Number(element.value);
+          }
+        } else if (element.hasAttribute("data-setting")) {
+          var setting = element.getAttribute("data-setting");
+          resolver.settings[setting] = setting === "strict" ? element.value === "strict" : element.value;
+        } else {
+          return;
+        }
+        updateResolver();
+      });
+
+      controlsEl.addEventListener("click", function (event) {
+        var button = event.target.closest("button[data-key]");
+        if (!button) {
+          return;
+        }
+        var node = inputFor(button);
+        var key = pathKey(node.path);
+        var choice = button.getAttribute("data-bool");
+        if (choice) {
+          resolver.types[key] = "bool";
+          setValue(node.path, choice === "unset" ? undefined : choice === "true");
+        } else {
+          delete resolver.types[key];
+          delete resolver.drafts[key];
+          setValue(node.path, undefined);
+        }
+        updateResolver();
+      });
+
+      controlsEl.addEventListener("toggle", function (event) {
+        var group = event.target.getAttribute("data-group");
+        if (group) {
+          resolver.closed[group] = !event.target.open;
+        }
+      }, true);
+
+      resolveView.addEventListener("click", function (event) {
+        var link = event.target.closest("[data-jump]");
+        if (link) {
+          setMode("structure");
+          selectLine(Number(link.getAttribute("data-jump")), null);
+        }
+      });
+
+      document.getElementById("fillBtn").addEventListener("click", function () {
+        resolver.inputs.forEach(function (node) {
+          if (getValue(node.path) === undefined) {
+            delete resolver.types[pathKey(node.path)];
+            delete resolver.drafts[pathKey(node.path)];
+            setValue(node.path, sampleFor(node));
+          }
+        });
+        updateResolver();
+      });
+
+      document.getElementById("clearValuesBtn").addEventListener("click", function () {
+        resolver.context = {};
+        resolver.types = {};
+        resolver.drafts = {};
+        resolver.forced = {};
+        updateResolver();
+      });
+
+      scopeSelect.addEventListener("change", function () {
+        resolver.scope = scopeSelect.value;
+        refreshResolver();
+      });
+
+      highlightToggle.addEventListener("change", renderOutput);
+
+      copyBtn.addEventListener("click", function () {
+        navigator.clipboard.writeText(resolver.text).then(function () {
+          copyBtn.textContent = "Copied";
+        }, function () {
+          copyBtn.textContent = "Copy failed";
+        }).then(function () {
+          setTimeout(function () { copyBtn.textContent = "Copy text"; }, 1500);
+        });
+      });
+
+      structureTab.addEventListener("click", function () { setMode("structure"); });
+      resolveTab.addEventListener("click", function () { setMode("resolve"); });
+
+      input.addEventListener("input", function () {
+        if (mode === "resolve") {
+          clearTimeout(refreshTimer);
+          refreshTimer = setTimeout(visualize, 300);
         }
       });
 
